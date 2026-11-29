@@ -729,6 +729,15 @@ if (portalIntro && enterPortal) {
     }
 
     enterPortal.addEventListener("click", enterCommunity);
+
+    // Pause the canvas while the tab is hidden to save battery and CPU.
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            cancelAnimationFrame(meteorFrame);
+        } else if (portalIntro.isConnected && !entryStarted) {
+            meteorFrame = requestAnimationFrame(animateMeteors);
+        }
+    });
 }
 
 // ========================================
