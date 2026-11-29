@@ -272,6 +272,15 @@ revealActiveSection();
   if (!ctx) return;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let width=0,height=0,dpr=1,frame=0,mode="idle",started=0,entered=false;
+  button.disabled=true;
+  button.querySelector("span").textContent="GATE SYNCHRONIZING";
+  requestAnimationFrame(()=>intro.classList.add("portal-open"));
+  window.setTimeout(()=>{
+    if(entered || !intro.isConnected)return;
+    intro.classList.add("portal-ready");
+    button.disabled=false;
+    button.querySelector("span").textContent="ENTER THE NETWORK";
+  },reduceMotion?80:2050);
   const meteors=[];
   const colors=["#62d8ff","#9a7bff","#ff79d4","#ffb66b","#fff0a6","#f6fbff","#70ffd8"];
   const rand=(a,b)=>Math.random()*(b-a)+a;
@@ -335,7 +344,7 @@ revealActiveSection();
   }
   function start(){
     if(entered)return;entered=true;mode="pull";started=performance.now();
-    button.disabled=true;intro.classList.add("charging");
+    button.disabled=true;button.querySelector("span").textContent="COLLAPSING GATE";intro.classList.add("charging");
     if(reduceMotion){
       setTimeout(finish,1200);
     }else{
