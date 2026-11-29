@@ -1681,3 +1681,30 @@ footer a {
         animation: none !important;
     }
 }
+
+
+/* 1MMORTAL EXPERIENCE POLISH — accessibility, depth & touch */
+:root{color-scheme:dark;accent-color:#73caff;scrollbar-color:rgba(91,174,238,.55) #030812}
+::selection{color:#f5fbff;background:rgba(53,151,224,.48)}
+html{scrollbar-width:thin}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+a,button{touch-action:manipulation}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #b9e8ff;outline-offset:4px;box-shadow:0 0 0 5px rgba(75,166,235,.16),0 0 22px rgba(83,174,255,.2)}
+.nav-btn{position:relative;isolation:isolate;transition:color .22s ease,background .22s ease,border-color .22s ease,transform .22s ease}
+.nav-btn::before{content:"";position:absolute;inset:5px auto 5px 0;width:2px;background:linear-gradient(180deg,transparent,#8bdcff,transparent);opacity:0;transform:scaleY(.35);transition:opacity .22s ease,transform .22s ease}
+.nav-btn:hover{transform:translateX(3px);color:#eff9ff}
+.nav-btn.active::before,.nav-btn:hover::before{opacity:1;transform:scaleY(1)}
+.primary-btn,.outline-btn,.social-link,footer a{position:relative;overflow:hidden;isolation:isolate;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
+.primary-btn:hover,.outline-btn:hover,.social-link:hover,footer a:hover{transform:translateY(-2px)}
+.primary-btn:active,.outline-btn:active,.social-link:active{transform:translateY(0) scale(.985)}
+.glass-card,.member-card,.gallery-card,.timeline-item{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.member-card:hover,.gallery-card:hover,.glass-card:hover{border-color:rgba(117,201,255,.48);box-shadow:0 14px 42px rgba(0,0,0,.25),0 0 28px rgba(50,139,220,.12)}
+img{max-width:100%}
+input,select,textarea{color-scheme:dark}
+#portalIntro{isolation:isolate}
+.loading-core{cursor:pointer}
+.loading-core:disabled{cursor:wait}
+@media(hover:none){.member-card:hover,.gallery-card:hover,.glass-card:hover{transform:none}}
+@media(max-width:680px){.header{padding-top:env(safe-area-inset-top)}.side-rail nav{padding-bottom:calc(12px + env(safe-area-inset-bottom))}.nav-btn:hover{transform:none}.primary-btn,.outline-btn,.social-link{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.nav-btn,.primary-btn,.outline-btn,.social-link,footer a,.glass-card,.member-card,.gallery-card,.timeline-item{transition:none!important}.nav-btn:hover,.primary-btn:hover,.outline-btn:hover,.social-link:hover{transform:none}}
