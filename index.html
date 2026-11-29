@@ -1,505 +1,216 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#030812">
-    <meta name="description" content="1MMORTAL — a multi-game gaming community. Strategy is everything. Execution is absolute.">
-    <meta name="color-scheme" content="dark">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="1MMORTAL | Official Gaming Community">
-    <meta property="og:description" content="More than a clan. One united community. Enter the 1MMORTAL network.">
-    <meta property="og:image" content="assets/portal-scene.webp">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <title>1MMORTAL | Official Gaming Community</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Cinzel:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050611">
+  <meta name="description" content="1MMORTAL — more than a clan. One united gaming community. Enter the network.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="1MMORTAL | Official Gaming Community">
+  <meta property="og:description" content="Unkillable by nature. Untouchable by skill. Enter the 1MMORTAL network.">
+  <meta property="og:image" content="hatdog.webp">
+  <title>1MMORTAL — Enter the Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
-
 <body class="portal-active">
-
-<!-- PORTAL INTRO: isolated entrance layer; the rest of the site is unchanged -->
-<!-- 1MMORTAL LOADING / TAP-TO-ENTER SCREEN -->
-<div id="portalIntro" class="loading-screen" aria-label="1MMORTAL welcome screen">
-    <canvas id="meteorField" class="meteor-field" aria-hidden="true"></canvas>
-    <div class="loading-inflow" aria-hidden="true"></div>
-    <div class="loading-center">
-        <button id="enterPortal" class="loading-core" type="button" aria-label="Tap to enter 1MMORTAL">
-            <span class="loading-orbit loading-orbit-one" aria-hidden="true"></span>
-            <span class="loading-orbit loading-orbit-two" aria-hidden="true"></span>
-            <span class="loading-orbit loading-orbit-three" aria-hidden="true"></span>
-            <span class="loading-energy loading-energy-one" aria-hidden="true"></span>
-            <span class="loading-energy loading-energy-two" aria-hidden="true"></span>
-            <span class="loading-logo-halo" aria-hidden="true"></span>
-            <img src="assets/hatdog.webp" alt="1MMORTAL Logo" class="loading-logo">
-            <span class="loading-tap-indicator" aria-hidden="true"></span>
-        </button>
-        <p class="loading-prompt">TAP TO ENTER</p>
-        <p class="loading-status" aria-live="polite">1MMORTAL OFFICIAL COMMUNITY</p>
+  <div class="portal-intro" id="portalIntro" aria-label="1MMORTAL cinematic entrance">
+    <canvas id="meteorField" aria-hidden="true"></canvas>
+    <div class="portal-grid" aria-hidden="true"></div>
+    <div class="portal-vignette" aria-hidden="true"></div>
+    <div class="portal-center">
+      <div class="portal-rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="portal-core">
+        <span class="core-glow"></span>
+        <img src="hatdog.webp" alt="1MMORTAL emblem">
+      </div>
+      <p class="portal-kicker">1MMORTAL NETWORK // EST. 2026</p>
+      <h1>BEYOND THE <span>ORDINARY.</span></h1>
+      <p class="portal-copy">A community forged by loyalty. Defined by the ones who stay.</p>
+      <button class="enter-button" id="enterPortal" type="button"><span>ENTER THE NETWORK</span><b>↗</b></button>
+      <p class="portal-hint">INITIATE SEQUENCE</p>
     </div>
-</div>
+    <div class="portal-corner portal-corner-left">SYSTEM ONLINE<br><span>DIMENSIONAL GATE / 001</span></div>
+    <div class="portal-corner portal-corner-right">1M — 2026<br><span>PHILIPPINES / GLOBAL</span></div>
+  </div>
 
-<div class="ambient ambient-one"></div>
-<div class="ambient ambient-two"></div>
+  <div class="site-shell" id="siteShell">
+    <header class="topbar">
+      <a class="brand" href="#home" onclick="showSection('home');return false;">
+        <span class="brand-mark"><img src="hatdog.webp" alt=""></span>
+        <span class="brand-copy"><strong>1MMORTAL</strong><small>OFFICIAL GAMING COMMUNITY</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="network-status"><i></i> NETWORK ONLINE</span>
+        <a class="top-discord" href="https://discord.gg/W7Txq8jj" target="_blank" rel="noopener noreferrer">JOIN DISCORD <span>↗</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </header>
 
+    <aside class="side-rail">
+      <div class="rail-top"><span class="rail-orbit">1M</span><small>COMMAND<br>DECK</small></div>
+      <p class="rail-label">NAVIGATION</p>
+      <nav id="navigation" aria-label="Main navigation">
+        <button class="nav-btn active" data-section="home"><span class="nav-symbol">⌂</span><span>HOME</span><b>01</b></button>
+        <button class="nav-btn" data-section="about"><span class="nav-symbol">◈</span><span>ABOUT</span><b>02</b></button>
+        <button class="nav-btn" data-section="members"><span class="nav-symbol">♙</span><span>MEMBERS</span><b>03</b></button>
+        <button class="nav-btn" data-section="history"><span class="nav-symbol">◷</span><span>HISTORY</span><b>04</b></button>
+        <button class="nav-btn" data-section="achievements"><span class="nav-symbol">✧</span><span>HALL OF FAME</span><b>05</b></button>
+        <button class="nav-btn nav-recruit" data-section="tryouts"><span class="nav-symbol">⚔</span><span>TRYOUTS</span><b>06</b></button>
+      </nav>
+      <div class="rail-bottom"><span class="rail-line"></span><small>ONE NAME.<br>ONE LEGACY.</small><span class="rail-version">VER. 1.0.26</span></div>
+    </aside>
 
-<!-- TOP BAR + LEFT NAVIGATION -->
-<header class="header">
-    <a href="#" class="brand" onclick="showSection('home');return false;">
-        <img src="assets/hatdog.webp" alt="1MMORTAL Logo" class="brand-logo">
-        <div class="brand-text"><h1>1MMORTAL</h1><p>OFFICIAL COMMUNITY</p></div>
-    </a>
-    <div class="header-right">
-        <span class="header-status"><i></i> ONLINE &nbsp;•&nbsp; 1MMORTAL NETWORK</span>
-        <a class="social-link" href="https://discord.gg/W7Txq8jj" target="_blank" rel="noopener noreferrer" aria-label="Join the 1MMORTAL Discord server">DISCORD ↗</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    </div>
-</header>
-<aside class="side-rail">
-    <a class="rail-brand" href="#home" aria-label="1MMORTAL home" onclick="showSection('home');return false;">
-        <img src="assets/hatdog.webp" alt="1MMORTAL emblem">
-        <span>1MMORTAL</span>
-        <small>OFFICIAL GAMING COMMUNITY</small>
-    </a>
-    <div class="rail-label">MAIN MENU</div>
-    <nav id="navigation" aria-label="Main navigation">
-        <button class="nav-btn active" data-section="home"><span class="nav-icon">⌂</span><span>HOME</span></button>
-        <button class="nav-btn" data-section="about"><span class="nav-icon">◈</span><span>ABOUT</span></button>
-        <button class="nav-btn" data-section="members"><span class="nav-icon">♙</span><span>MEMBERS</span></button>
-        <button class="nav-btn" data-section="history"><span class="nav-icon">◷</span><span>HISTORY</span></button>
-        <button class="nav-btn" data-section="achievements"><span class="nav-icon">✧</span><span>ACHIEVEMENTS</span></button>
-        <button class="nav-btn" data-section="tryouts"><span class="nav-icon">⚔</span><span>TRYOUTS</span></button>
-    </nav>
-    <div class="rail-footer"><span class="rail-line"></span><small>EST. 2026<br>1MMORTAL DIVISION</small></div>
-</aside>
-<div class="ambient-scene" aria-hidden="true">
-    <span class="debris debris-one"></span><span class="debris debris-two"></span><span class="debris debris-three"></span>
-    <span class="trace trace-one"></span><span class="trace trace-two"></span>
-</div>
-<main>
-
-<!-- HOME -->
-<section id="home" class="section active">
-
-    <div class="hero-bg"></div>
-
-    <div class="hero-container">
-
-        <div class="hero-content reveal">
-            <div class="status">
-                <span class="status-dot"></span>
-                MULTI-GAME GAMING COMMUNITY
-            </div>
-
-            <p class="eyebrow">WELCOME TO OUR WORLD</p>
-
-            <h1>
-                WE ARE<br>
-                <span>1MMORTAL</span>
-            </h1>
-
-            <p class="hero-motto">
-                "WE'RE DOOMED? WE ARE IMMORTAL"
-            </p>
-
-            <p class="hero-description">
-                Strategy is everything, 
-                execution is absolute—welcome to the vanguard.
-
-                We are more than just a clan.
-                We are 1MMORTAL.
-            </p>
-
+    <main class="main-content">
+      <section id="home" class="section active">
+        <div class="hero-noise"></div>
+        <div class="hero-layout">
+          <div class="hero-copy reveal">
+            <div class="eyebrow"><span class="eyebrow-line"></span> MULTI-GAME COMMUNITY <span class="eyebrow-live">LIVE</span></div>
+            <p class="hero-pretitle">THIS IS NOT JUST A CLAN.</p>
+            <h1>WE ARE<br><span>1MMORTAL.</span></h1>
+            <p class="hero-mantra">“WE'RE DOOMED? <em>WE ARE IMMORTAL.</em>”</p>
+            <p class="hero-description">A squad built on loyalty, sharpened by competition, and united beyond the battlefield. Different players. Different games. One name that never fades.</p>
             <div class="hero-actions">
-                <button class="primary-btn"
-                        onclick="showSection('about')">
-                    EXPLORE OUR CLAN ↗
-                </button>
-
-                <button class="outline-btn"
-                        onclick="showSection('tryouts')">
-                    JOIN OUR RANKS
-                </button>
+              <button class="btn btn-primary" onclick="showSection('tryouts')">JOIN OUR RANKS <span>↗</span></button>
+              <button class="btn btn-ghost" onclick="showSection('about')">DISCOVER 1MMO <span>→</span></button>
             </div>
-
-            <div class="hero-stats">
-                <div>
-                    <strong id="memberCount">03</strong>
-                    <span>MEMBERS</span>
-                </div>
-
-                <div>
-                    <strong>∞</strong>
-                    <span>MEMORIES</span>
-                </div>
-
-                <div>
-                    <strong>01</strong>
-                    <span>COMMUNITY</span>
-                </div>
+            <div class="hero-metrics">
+              <div><strong id="memberCount">12</strong><span>IMMORTALS</span></div>
+              <div><strong>01</strong><span>UNITED COMMUNITY</span></div>
+              <div><strong>∞</strong><span>MEMORIES AHEAD</span></div>
             </div>
-        </div>
-
-        <div class="hero-emblem reveal">
-            <img class="hero-portal-art" src="assets/portal-scene.webp" alt="1MMORTAL emblem surrounded by an electric-blue dimensional portal" fetchpriority="high">
-            <div class="portal-hud portal-hud-top">
-                <span class="hud-dot"></span> DIMENSIONAL GATE / ACTIVE
+          </div>
+          <div class="hero-visual reveal">
+            <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div><div class="visual-orbit orbit-c"></div>
+            <div class="visual-crosshair crosshair-a"></div><div class="visual-crosshair crosshair-b"></div>
+            <div class="hero-emblem-wrap">
+              <span class="emblem-backlight"></span>
+              <img src="hatdog.webp" class="hero-emblem" alt="1MMORTAL clan emblem">
+              <span class="emblem-scan"></span>
             </div>
-            <div class="portal-hud portal-hud-bottom">
-                <span>ENERGY SIGNATURE</span><strong>1MMO // 100%</strong>
-            </div>
+            <div class="visual-label label-top"><i></i> DIMENSIONAL GATE <b>ACTIVE</b></div>
+            <div class="visual-label label-bottom"><span>ENERGY SIGNATURE</span><strong>1MMO <b>100%</b></strong></div>
+            <div class="visual-coordinate">14°35' / 120°59'<br><span>THE IMMORTAL FREQUENCY</span></div>
+          </div>
         </div>
-
-    </div>
-
-    <div class="home-signal-strip" aria-label="1MMORTAL community highlights">
-        <div class="signal-item"><span class="signal-index">01</span><div><small>OUR FOUNDATION</small><strong>BUILT ON LOYALTY</strong></div></div>
-        <div class="signal-item"><span class="signal-index">02</span><div><small>OUR ADVANTAGE</small><strong>ONE TEAM. MANY GAMES.</strong></div></div>
-        <div class="signal-item"><span class="signal-index">03</span><div><small>OUR NEXT MISSION</small><strong>WRITE THE LEGACY</strong></div></div>
-        <div class="signal-coordinates" aria-hidden="true">1M / NETWORK<br><b>PHASE 001 — ONLINE</b></div>
-    </div>
-
-    <div class="hero-footer">
-        <span>01 / THE BEGINNING</span>
-        <span>UNLI SHOUTOUT KAY SUSHI</span>
-    </div>
-</section>
-
-
-<!-- ABOUT -->
-<section id="about" class="section">
-
-    <div class="section-container">
-        <div class="section-heading">
-            <p class="eyebrow">OUR IDENTITY</p>
-            <h2>MORE THAN<br><span>JUST A CLAN.</span></h2>
-            <p>Discover what makes 1MMORTAL different.</p>
+        <div class="hero-bottomline"><span>01 / THE BEGINNING</span><span>STRATEGY IS EVERYTHING. EXECUTION IS ABSOLUTE.</span><span>SCROLL TO EXPLORE ↓</span></div>
+        <div class="signal-strip">
+          <div><small>OUR FOUNDATION</small><strong>BUILT ON LOYALTY</strong></div>
+          <div><small>OUR ADVANTAGE</small><strong>ONE TEAM. MANY GAMES.</strong></div>
+          <div><small>OUR NEXT MISSION</small><strong>WRITE THE LEGACY.</strong></div>
+          <div class="signal-code">1M / NETWORK<br><b>PHASE 001 — ONLINE</b></div>
         </div>
+        <div class="home-quote"><span>“</span><p>Unkillable by nature.<br><strong>Untouchable by skill.</strong></p><small>— THE 1MMORTAL CODE</small></div>
+      </section>
 
-        <div class="about-grid">
-
-            <article class="glass-card about-main">
-                <span class="card-number">01 / INTRODUCTION</span>
-                <h3>WHO WE ARE</h3>
-
-                <p>
-                    We are a dedicated squad of skilled Rules of Survival players 
-                    united by exceptional mechanics, sharp game sense, and an unbreakable team dynamic. 
-                    Every match is an opportunity for us to sharpen our strategies, 
-                    adapt to the shifting meta, and push our individual limits even further.
-                     Rather than resting on past victories, 
-                     we constantly analyze our gameplay to turn 
-                     every firefight into a stepping stone for improvement. 
-                     When we drop onto the battleground, we bring calculated aggression, 
-                     seamless communication, and the confidence to outmaneuver any 
-                     opponent in our path. Our goal is simple: dominate the lobby, 
-                     outlast the competition, and relentlessly chase down the win 
-                     until we are the last squad standing.
-                </p>
-            </article>
-
-            <article class="glass-card">
-                <span class="card-number">02 / OUR MOTTO</span>
-                <h3>OUR SPIRIT</h3>
-                <p class="motto-highlight">
-                    Unkillable by nature.<br>Untouchable by skill.
-                </p>
-            </article>
-
-            <article class="glass-card">
-                <span class="card-number">03 / OUR VALUES</span>
-                <h3>WHAT WE STAND FOR</h3>
-                <ul class="value-list">
-                    <li>Teamwork</li>
-                    <li>Respect</li>
-                    <li>Friendship</li>
-                    <li>Sportsmanship</li>
-                    <li>Continuous improvement</li>
-                </ul>
-            </article>
-
+      <section id="about" class="section">
+        <div class="section-wrap">
+          <div class="section-heading reveal"><p class="eyebrow">01 / OUR IDENTITY</p><h2>MORE THAN<br><span>JUST A CLAN.</span></h2><p>Not just a name on a leaderboard. A community with a reason to stay.</p></div>
+          <div class="about-feature-grid">
+            <article class="feature-card feature-main reveal"><span class="feature-index">01 — THE ORIGIN</span><div class="feature-icon">◈</div><h3>WHO WE ARE</h3><p>We are 1MMORTAL — a multi-game community built by players who value skill, loyalty, friendship, and the moments that happen between every match. From intense battles in Rules of Survival to whatever game brings us together next, we move as one.</p><div class="feature-foot"><span>ESTABLISHED 2026</span><span>01MMO / PH</span></div></article>
+            <article class="feature-card reveal"><span class="feature-index">02 — THE MINDSET</span><div class="feature-icon">⌁</div><h3>OUR SPIRIT</h3><p>We don't measure a member by one win or one loss. We measure the courage to improve, the respect to stand together, and the loyalty to show up.</p><div class="feature-accent">UNBREAKABLE<br>BY CHOICE.</div></article>
+            <article class="feature-card reveal"><span class="feature-index">03 — THE CODE</span><div class="feature-icon">✧</div><h3>WHAT WE STAND FOR</h3><ul class="code-list"><li>Teamwork before ego.</li><li>Respect in every lobby.</li><li>Friendship beyond the game.</li><li>Sportsmanship in every match.</li><li>Progress over perfection.</li></ul></article>
+          </div>
+          <div class="about-banner reveal"><div><small>THE 1MMORTAL PROMISE</small><h3>WE DON'T JUST PLAY TOGETHER.<br><span>WE BUILD SOMETHING THAT LASTS.</span></h3></div><div class="banner-mark">1M<span>∞</span></div></div>
         </div>
-    </div>
-</section>
+      </section>
 
-
-<!-- MEMBERS -->
-<section id="members" class="section">
-
-    <div class="section-container">
-        <div class="section-heading">
-            <p class="eyebrow">THE PEOPLE BEHIND THE NAME</p>
-            <h2>MEET THE <span>IMMORTALS.</span></h2>
-            <p>Every member contributes to our identity.</p>
+      <section id="members" class="section">
+        <div class="section-wrap">
+          <div class="section-heading reveal"><p class="eyebrow">02 / THE PEOPLE BEHIND THE NAME</p><h2>MEET THE <span>IMMORTALS.</span></h2><p>Every player has a role. Every member is part of the story.</p></div>
+          <div class="member-toolbar reveal"><label class="search-box"><span>⌕</span><input id="memberSearch" type="search" placeholder="Search an immortal..." autocomplete="off"></label><span class="member-total"><strong id="memberTotal">12</strong> OPERATIVES IDENTIFIED</span></div>
+          <div class="member-grid" id="memberGrid"></div>
+          <div class="section-endnote"><span></span> SELECT AN OPERATIVE TO OPEN THEIR PROFILE <span></span></div>
         </div>
+      </section>
 
-        <div class="member-tools">
-            <label class="member-search-wrap" for="memberSearch">
-                <span aria-hidden="true">⌕</span>
-                <input id="memberSearch" type="search" placeholder="Search an immortal..." autocomplete="off">
-            </label>
-            <span class="member-total"><strong id="memberTotal">12</strong> OPERATIVES</span>
+      <div class="modal" id="memberModal" aria-hidden="true">
+        <div class="modal-backdrop"></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalName">
+          <button class="modal-close" id="closeMember" aria-label="Close profile">×</button>
+          <div class="modal-profile-top"><div class="modal-avatar" id="modalAvatar">1M</div><div><p class="eyebrow">OPERATIVE PROFILE / 1MMO</p><h2 id="modalName"></h2><span id="modalRole" class="modal-role"></span></div></div>
+          <p id="modalDescription" class="modal-description"></p><div class="modal-game-line"><span>PRIMARY GAME</span><strong id="modalGames"></strong></div>
+          <div class="modal-footer-line"><span>1MMORTAL NETWORK</span><span>STATUS / IMMORTAL</span></div>
         </div>
-        <div class="member-grid" id="memberGrid"></div>
+      </div>
 
-        <p class="section-note">Select a player to discover their profile.</p>
-    </div>
-</section>
-
-
-<!-- MEMBER MODAL -->
-<div class="modal" id="memberModal">
-    <div class="modal-content">
-        <button class="modal-close" id="closeMember">×</button>
-        <div class="modal-avatar" id="modalAvatar"></div>
-        <p class="eyebrow">PLAYER PROFILE</p>
-        <h2 id="modalName"></h2>
-        <p id="modalRole" class="modal-role"></p>
-        <p id="modalDescription"></p>
-        <div class="modal-games" id="modalGames"></div>
-    </div>
-</div>
-
-
-<!-- HISTORY -->
-<section id="history" class="section">
-
-    <div class="section-container">
-        <div class="section-heading">
-            <p class="eyebrow">OUR JOURNEY</p>
-            <h2>THE <span>LEGACY.</span></h2>
-            <p>Every great community has a story.</p>
+      <section id="history" class="section">
+        <div class="section-wrap">
+          <div class="section-heading reveal"><p class="eyebrow">03 / OUR JOURNEY</p><h2>THE <span>LEGACY.</span></h2><p>Every beginning has a spark. Every chapter leaves a mark.</p></div>
+          <div class="history-stats reveal"><div><strong>2026</strong><span>THE FOUNDING YEAR</span></div><div><strong>∞</strong><span>MEMORIES TO MAKE</span></div><div><strong>ONE</strong><span>UNITED COMMUNITY</span></div></div>
+          <div class="timeline-wrap"><div class="timeline-line"></div><div class="timeline" id="timeline"></div></div>
+          <div class="history-outro reveal"><span>THE STORY IS STILL BEING WRITTEN.</span><b>YOUR CHAPTER COULD BE NEXT ↗</b></div>
         </div>
+      </section>
 
-        <div class="history-overview">
-            <div><strong>01</strong><span>FOUNDING ERA</span></div>
-            <div><strong>∞</strong><span>MEMORIES TO MAKE</span></div>
-            <div><strong>ONE</strong><span>UNITED COMMUNITY</span></div>
+      <section id="achievements" class="section">
+        <div class="section-wrap">
+          <div class="section-heading reveal"><p class="eyebrow">04 / OUR PROUDEST MOMENTS</p><h2>HALL OF <span>IMMORTALS.</span></h2><p>Victories, milestones, and memories worth keeping.</p></div>
+          <div class="achievement-lead reveal"><div class="achievement-seal">✦</div><div><small>THE ARCHIVE / 1MMO</small><h3>EVERY MATCH HAS A STORY.</h3><p>These are the moments that made the name mean something.</p></div><span class="archive-count">ARCHIVE<br><b>001—∞</b></span></div>
+          <div class="gallery" id="achievementGallery"></div>
+          <div class="gallery-admin" hidden><label for="galleryUpload" class="btn btn-ghost upload-label">+ ADD GALLERY PHOTO</label><input type="file" id="galleryUpload" accept="image/*" multiple hidden><p>Staff uploads are published to the cloud gallery after administrator sign-in.</p></div>
+          <div class="lightbox" id="galleryLightbox" aria-hidden="true"><button class="lightbox-close" id="closeLightbox" aria-label="Close image">×</button><img id="lightboxImage" alt="Achievement preview"><p id="lightboxCaption"></p></div>
         </div>
-        <div class="timeline" id="timeline"></div>
+      </section>
 
-        <p class="section-note">
-            Our story is still being written.
-        </p>
-    </div>
-</section>
-
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements" class="section">
-
-    <div class="section-container">
-        <div class="section-heading">
-            <p class="eyebrow">OUR PROUDEST MOMENTS</p>
-            <h2>OUR <span>ACHIEVEMENTS.</span></h2>
-            <p>Every victory deserves to be remembered.</p>
-        </div>
-
-        <div class="achievement-intro">
-            <span class="achievement-chip">✦ HALL OF IMMORTALS</span>
-            <p>Snapshots of the battles, milestones, and moments that built our name.</p>
-        </div>
-        <div class="gallery" id="achievementGallery"></div>
-        <div class="lightbox" id="galleryLightbox" aria-hidden="true">
-            <button class="lightbox-close" id="closeLightbox" aria-label="Close image">×</button>
-            <img id="lightboxImage" alt="Achievement preview">
-            <p id="lightboxCaption"></p>
-        </div>
-
-        <div class="gallery-admin" hidden>
-            <label for="galleryUpload" class="outline-btn upload-label">
-                + ADD GALLERY PHOTO
-            </label>
-            <input type="file" id="galleryUpload"
-                   accept="image/*" multiple hidden>
-            <p class="section-note">
-                Staff uploads are published to the 1MMORTAL cloud gallery after admin sign-in.
-            </p>
-        </div>
-    </div>
-</section>
-
-
-<!-- TRYOUTS -->
-<section id="tryouts" class="section">
-
-    <div class="section-container">
-
-        <div class="section-heading">
-            <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
-            <h2>BECOME AN <span>IMMORTAL.</span></h2>
-            <p>Think you belong with us? Let us get to know you.</p>
-        </div>
-
-        <div class="tryout-layout">
-
-            <div class="tryout-info glass-card">
-                <p class="card-number">RECRUITMENT / 001</p>
-                <h3>READY TO JOIN?</h3>
-
-                <p>
-                    We welcome players who value teamwork,
-                    respect, activity, and friendship. Every application is reviewed by the 1MMORTAL staff.
-                </p>
-                <div class="tryout-perks">
-                    <div><span>01</span><strong>TEAM FIRST</strong><small>Communication over ego</small></div>
-                    <div><span>02</span><strong>STAY ACTIVE</strong><small>Show up and improve</small></div>
-                    <div><span>03</span><strong>PLAY WITH HONOR</strong><small>Respect every opponent</small></div>
+      <section id="tryouts" class="section">
+        <div class="section-wrap">
+          <div class="section-heading reveal"><p class="eyebrow">05 / YOUR NEXT CHAPTER STARTS HERE</p><h2>BEcome AN <span>IMMORTAL.</span></h2><p>Bring your skill. Bring your character. Find your people.</p></div>
+          <div class="recruit-layout">
+            <aside class="recruit-panel reveal"><div class="recruit-emblem">1M</div><p class="eyebrow">RECRUITMENT / 001</p><h3>READY TO<br><span>JOIN US?</span></h3><p>We welcome players who value teamwork, respect, activity, and friendship. Every application is reviewed by the 1MMORTAL staff.</p>
+              <div class="recruit-perks"><div><b>01</b><span><strong>TEAM FIRST</strong><small>Communication over ego.</small></span></div><div><b>02</b><span><strong>STAY ACTIVE</strong><small>Show up and improve.</small></span></div><div><b>03</b><span><strong>PLAY WITH HONOR</strong><small>Respect every opponent.</small></span></div></div>
+              <div class="recruit-open"><i></i> APPLICATIONS OPEN</div>
+            </aside>
+            <form id="tryoutForm" class="application-form reveal">
+              <div class="form-top"><div><p class="eyebrow">SECURE SUBMISSION / 1MMO</p><h3>PLAYER APPLICATION</h3></div><span>FORM<br>001</span></div>
+              <div class="form-section"><div class="form-section-title"><b>01</b><span><strong>PLAYER IDENTITY</strong><small>How can we reach and identify you?</small></span></div>
+                <label for="discordUsername">Discord username <em>REQUIRED</em></label><input id="discordUsername" name="discordUsername" type="text" maxlength="80" autocomplete="off" placeholder="Your Discord username" required>
+                <label for="ign">In-game name (IGN) <em>REQUIRED</em></label><input id="ign" name="ign" type="text" maxlength="60" placeholder="Your main gaming username" required>
+                <div class="form-two"><div><label for="age">Age <em>REQUIRED</em></label><input id="age" name="age" type="number" min="1" max="99" inputmode="numeric" placeholder="Your age" required></div><div><label for="platform">Gaming platform <em>REQUIRED</em></label><select id="platform" name="platform" required><option value="">Choose platform</option><option>Mobile</option><option>PC</option><option>Both Mobile and PC</option><option>Console</option></select></div></div>
+              </div>
+              <div class="form-section"><div class="form-section-title"><b>02</b><span><strong>YOUR GAMES</strong><small>Tell us what you usually play.</small></span></div>
+                <label>What genres do you often play? <em>SELECT ALL THAT APPLY</em></label>
+                <div class="choice-grid">
+                  <label><input type="checkbox" name="gameGenres" value="Battle Royale"><span>Battle Royale</span></label><label><input type="checkbox" name="gameGenres" value="FPS / Tactical Shooter"><span>FPS / Tactical Shooter</span></label><label><input type="checkbox" name="gameGenres" value="MOBA"><span>MOBA</span></label><label><input type="checkbox" name="gameGenres" value="RPG / MMORPG"><span>RPG / MMORPG</span></label><label><input type="checkbox" name="gameGenres" value="Survival"><span>Survival</span></label><label><input type="checkbox" name="gameGenres" value="Sports / Racing"><span>Sports / Racing</span></label><label><input type="checkbox" name="gameGenres" value="Strategy"><span>Strategy</span></label><label><input type="checkbox" name="gameGenres" value="Other"><span>Other</span></label>
                 </div>
-
-                <h4>OUR EXPECTATIONS</h4>
-
-                <ul class="value-list">
-                    <li>Respect every clan member.</li>
-                    <li>Be active in the community.</li>
-                    <li>Maintain good sportsmanship.</li>
-                    <li>Be willing to improve.</li>
-                    <li>Enjoy the games you play.</li>
-                </ul>
-
-                <div class="recruitment-status">
-                    <span class="status-dot"></span>
-                    APPLICATIONS OPEN
-                </div>
-            </div>
-
-            <form id="tryoutForm" class="tryout-form">
-                <h3>PLAYER APPLICATION</h3>
-                <div class="form-heading">
-                    <span class="card-number">RECRUITMENT / 001</span>
-                    <span class="secure-note">✦ SECURE SUBMISSION</span>
-                </div>
-                <p class="survey-intro">Complete this player survey so our staff can understand your games, experience, and team role.</p>
-
-                <div class="survey-section">
-                    <div class="survey-section-title"><span>01</span><div><strong>PLAYER IDENTITY</strong><small>How can we reach and identify you?</small></div></div>
-                    <label for="discordUsername">Discord username <em>REQUIRED</em></label>
-                    <input id="discordUsername" name="discordUsername" type="text" maxlength="80" autocomplete="off" placeholder="e.g. username or username#0000" required>
-                    <label for="ign">In-game name (IGN) <em>REQUIRED</em></label>
-                    <input id="ign" name="ign" type="text" maxlength="60" placeholder="Your main gaming username" required>
-                    <div class="survey-two-col">
-                        <div><label for="age">Age <em>REQUIRED</em></label><input id="age" name="age" type="number" min="1" max="99" inputmode="numeric" placeholder="Your age" required></div>
-                        <div><label for="platform">Gaming platform <em>REQUIRED</em></label><select id="platform" name="platform" required><option value="">Choose platform</option><option>Mobile</option><option>PC</option><option>Both Mobile and PC</option><option>Console</option></select></div>
-                    </div>
-                </div>
-
-                <div class="survey-section">
-                    <div class="survey-section-title"><span>02</span><div><strong>YOUR GAMES</strong><small>Tell us what you usually play.</small></div></div>
-                    <label>What genres do you often play? <em>SELECT ALL THAT APPLY</em></label>
-                    <div class="survey-options">
-                        <label class="survey-option"><input type="checkbox" name="gameGenres" value="Battle Royale"> <span>Battle Royale</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameGenres" value="FPS / Tactical Shooter"> <span>FPS / Tactical Shooter</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameGenres" value="MOBA"> <span>MOBA</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameGenres" value="RPG / MMORPG"> <span>RPG / MMORPG</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameGenres" value="Survival"> <span>Survival</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameGenres" value="Sports / Racing"> <span>Sports / Racing</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameGenres" value="Strategy"> <span>Strategy</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameGenres" value="Other"> <span>Other</span></label>
-                    </div>
-                    <label for="mainGames">Which games do you play most? <em>REQUIRED</em></label>
-                    <input id="mainGames" name="mainGames" type="text" maxlength="180" placeholder="e.g. Rules of Survival, CODM, Valorant" required>
-                </div>
-
-                <div class="survey-section">
-                    <div class="survey-section-title"><span>03</span><div><strong>PLAYER PROFILE</strong><small>Your mindset and playstyle.</small></div></div>
-                    <label for="playerType">How would you describe yourself? <em>REQUIRED</em></label>
-                    <select id="playerType" name="playerType" required><option value="">Choose your style</option><option>Casual — I play mainly for fun</option><option>Competitive — I focus on improving and winning</option><option>Both — depends on the game or team</option></select>
-
-                    <label>What best describes your playstyle? <em>SELECT ALL THAT APPLY</em></label>
-                    <div class="survey-options">
-                        <label class="survey-option"><input type="checkbox" name="playstyle" value="Aggressive"> <span>Aggressive / Entry</span></label>
-                        <label class="survey-option"><input type="checkbox" name="playstyle" value="Safe / Tactical"> <span>Safe / Tactical</span></label>
-                        <label class="survey-option"><input type="checkbox" name="playstyle" value="Support"> <span>Support / Team-oriented</span></label>
-                        <label class="survey-option"><input type="checkbox" name="playstyle" value="Main Comms"> <span>Main Comms / Communicator</span></label>
-                        <label class="survey-option"><input type="checkbox" name="playstyle" value="Shotcaller / IGL"> <span>Shotcaller / IGL</span></label>
-                        <label class="survey-option"><input type="checkbox" name="playstyle" value="Flexible"> <span>Flexible / Adaptable</span></label>
-                    </div>
-
-                    <label>For TPP / shooting games, what roles do you usually play? <em>SELECT ALL THAT APPLY</em></label>
-                    <div class="survey-options">
-                        <label class="survey-option"><input type="checkbox" name="gameRoles" value="Rusher / Entry Fragger"> <span>Rusher / Entry Fragger</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameRoles" value="Assaulter / Fragger"> <span>Assaulter / Fragger</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameRoles" value="Sniper / Marksman"> <span>Sniper / Marksman</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameRoles" value="Support / Medic"> <span>Support / Medic</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameRoles" value="Scout / Information"> <span>Scout / Information</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameRoles" value="IGL / Shotcaller"> <span>IGL / Shotcaller</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameRoles" value="Flex / Any Role"> <span>Flex / Any Role</span></label>
-                        <label class="survey-option"><input type="checkbox" name="gameRoles" value="Not applicable / Still learning"> <span>Not applicable / Still learning</span></label>
-                    </div>
-                    <label for="extraInfo">Anything else you want our staff to know? <small>(OPTIONAL)</small></label>
-                    <textarea id="extraInfo" name="extraInfo" maxlength="1000" placeholder="Availability, experience, preferred team role, or anything else..."></textarea>
-                </div>
-
-                <label class="consent"><input type="checkbox" id="consent" required> I confirm that these details are accurate and may be reviewed by 1MMORTAL staff for recruitment.</label>
-                <button class="primary-btn" type="submit">SUBMIT APPLICATION ↗</button>
-                <p id="formMessage" aria-live="polite"></p>
+                <label for="mainGames">Which games do you play most? <em>REQUIRED</em></label><input id="mainGames" name="mainGames" type="text" maxlength="180" placeholder="e.g. Rules of Survival, CODM, Valorant" required>
+              </div>
+              <div class="form-section"><div class="form-section-title"><b>03</b><span><strong>PLAYER PROFILE</strong><small>Your mindset and playstyle.</small></span></div>
+                <label for="playerType">How would you describe yourself? <em>REQUIRED</em></label><select id="playerType" name="playerType" required><option value="">Choose your style</option><option>Casual — I play mainly for fun</option><option>Competitive — I focus on improving and winning</option><option>Both — depends on the game or team</option></select>
+                <label>What best describes your playstyle? <em>SELECT ALL THAT APPLY</em></label>
+                <div class="choice-grid"><label><input type="checkbox" name="playstyle" value="Aggressive"><span>Aggressive / Entry</span></label><label><input type="checkbox" name="playstyle" value="Safe / Tactical"><span>Safe / Tactical</span></label><label><input type="checkbox" name="playstyle" value="Support"><span>Support / Team-oriented</span></label><label><input type="checkbox" name="playstyle" value="Main Comms"><span>Main Comms / Communicator</span></label><label><input type="checkbox" name="playstyle" value="Shotcaller / IGL"><span>Shotcaller / IGL</span></label><label><input type="checkbox" name="playstyle" value="Flexible"><span>Flexible / Adaptable</span></label></div>
+                <label>For TPP / shooting games, what roles do you usually play? <em>SELECT ALL THAT APPLY</em></label>
+                <div class="choice-grid"><label><input type="checkbox" name="gameRoles" value="Rusher / Entry Fragger"><span>Rusher / Entry Fragger</span></label><label><input type="checkbox" name="gameRoles" value="Assaulter / Fragger"><span>Assaulter / Fragger</span></label><label><input type="checkbox" name="gameRoles" value="Sniper / Marksman"><span>Sniper / Marksman</span></label><label><input type="checkbox" name="gameRoles" value="Support / Medic"><span>Support / Medic</span></label><label><input type="checkbox" name="gameRoles" value="Scout / Information"><span>Scout / Information</span></label><label><input type="checkbox" name="gameRoles" value="IGL / Shotcaller"><span>IGL / Shotcaller</span></label><label><input type="checkbox" name="gameRoles" value="Flex / Any Role"><span>Flex / Any Role</span></label><label><input type="checkbox" name="gameRoles" value="Not applicable / Still learning"><span>Still learning / N.A.</span></label></div>
+                <label for="extraInfo">Anything else you want our staff to know? <small>OPTIONAL</small></label><textarea id="extraInfo" name="extraInfo" maxlength="1000" rows="4" placeholder="Availability, experience, preferred team role..."></textarea>
+              </div>
+              <label class="consent-line"><input type="checkbox" id="consent" required><span>I confirm that these details are accurate and may be reviewed by 1MMORTAL staff for recruitment.</span></label>
+              <button class="btn btn-submit" type="submit">SUBMIT APPLICATION <span>↗</span></button>
+              <p id="formMessage" class="form-message" aria-live="polite"></p>
             </form>
-
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-
-<!-- APPLICATION ADMIN -->
-<section id="applications" class="section admin-section">
-    <div class="section-container">
-        <div class="section-heading">
-            <p class="eyebrow">LOCAL ADMINISTRATION</p>
-            <h2>APPLICATION <span>RECORDS.</span></h2>
+      <section id="applications" class="section admin-section">
+        <div class="section-wrap">
+          <div class="section-heading"><p class="eyebrow">RESTRICTED ACCESS / STAFF ONLY</p><h2>COMMAND <span>CENTER.</span></h2><p>Private recruitment records and community operations.</p></div>
+          <div class="admin-login-panel" id="adminLoginPanel"><div class="admin-lock">⌑</div><p class="eyebrow">IDENTITY VERIFICATION</p><h3>STAFF SIGN-IN</h3><p>Sign in with an administrator account authorized in your Supabase project.</p>
+            <form id="adminLoginForm" class="admin-login-form"><label for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com" required><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your password" required><button class="btn btn-primary" type="submit">AUTHENTICATE ↗</button><p id="adminLoginMessage" aria-live="polite"></p></form>
+          </div>
+          <div class="admin-actions" id="adminTools" hidden><button class="btn btn-primary" id="exportApplications" type="button">EXPORT CSV ↓</button><button class="btn btn-ghost" id="refreshApplications" type="button">REFRESH RECORDS ↻</button><button class="btn btn-ghost" id="adminLogout" type="button">SIGN OUT</button></div>
+          <div id="applicationRecords" class="application-records">Sign in with an authorized staff account to review applications.</div>
+          <p class="admin-privacy">APPLICATION DATA IS PRIVATE AND VISIBLE ONLY TO AUTHENTICATED STAFF.</p>
         </div>
+      </section>
+    </main>
 
-        <div class="admin-login glass-card" id="adminLoginPanel">
-            <p class="card-number">RESTRICTED ACCESS</p>
-            <h3>STAFF SIGN-IN</h3>
-            <p>Sign in with an administrator account created in your Supabase project to review applications.</p>
-            <form id="adminLoginForm" class="admin-login-form">
-                <label for="adminEmail">Admin email</label>
-                <input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com" required>
-                <label for="adminPassword">Password</label>
-                <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your password" required>
-                <button class="primary-btn" type="submit">SIGN IN ↗</button>
-                <p id="adminLoginMessage" aria-live="polite"></p>
-            </form>
-        </div>
-        <div class="admin-actions" id="adminTools" hidden>
-            <button class="primary-btn" id="exportApplications">EXPORT CSV ↓</button>
-            <button class="outline-btn" id="refreshApplications" type="button">REFRESH RECORDS ↻</button>
-            <button class="outline-btn" id="adminLogout">SIGN OUT</button>
-        </div>
+    <footer class="site-footer"><div class="footer-top"><a class="footer-brand" href="#" onclick="showSection('home');return false;"><img src="hatdog.webp" alt=""><span>1MMORTAL<small>OFFICIAL COMMUNITY</small></span></a><p>UNLI SHOUTOUT KAY SUSHI.</p><a class="footer-facebook" href="https://www.facebook.com/profile.php?id=61587237051703&sk=about" target="_blank" rel="noopener noreferrer">OFFICIAL FACEBOOK <span>↗</span></a></div><div class="footer-bottom"><span>© 2026 1MMORTAL. ALL RIGHTS RESERVED.</span><span>ONE NAME. ONE LEGACY.</span><span>BUILT FOR THE IMMORTALS.</span></div></footer>
+  </div>
 
-        <div id="applicationRecords" class="application-records"></div>
-        <p class="section-note" id="adminRecordsNote">Application records are private and visible only to authenticated staff.</p>
-    </div>
-</section>
-
-</main>
-
-<footer>
-    <div class="footer-brand">1MMORTAL</div>
-    <p>UNLI SHOUTOUT KAY SUSHI.</p>
-    <a href="https://www.facebook.com/profile.php?id=61587237051703&sk=about"
-       target="_blank" rel="noopener noreferrer">OFFICIAL FACEBOOK ↗</a>
-    <small>© 2026 1MMORTAL. ALL RIGHTS RESERVED.</small>
-</footer>
-
-<!-- GSAP ANIMATION LIBRARY -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-
-<!-- SCROLL ANIMATIONS -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-
-<!-- YOUR WEBSITE JAVASCRIPT -->
-<script defer src="script.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script type="module" src="./supabase.js"></script>
-
+  <script defer src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="./supabase.js"></script>
 </body>
 </html>
-    
