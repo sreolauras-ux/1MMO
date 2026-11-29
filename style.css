@@ -1,0 +1,1683 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Cinzel:wght@500;600;700;800;900&display=swap');
+:root{--bg:#030812;--panel:#081321;--panel2:#0b1b2c;--ice:#8ccfff;--ice2:#d9f2ff;--blue:#247ec7;--muted:#8da2b8;--text:#f3f8ff;--line:rgba(119,190,255,.23);--glow:0 0 32px rgba(57,153,255,.24);--rail:226px;--top:78px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{min-height:100vh;overflow-x:hidden;color:var(--text);font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 78% 35%,rgba(20,83,145,.2),transparent 42%),radial-gradient(ellipse at 15% 90%,rgba(12,47,85,.18),transparent 42%),#030812}
+body:before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(117,180,235,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(117,180,235,.045) 1px,transparent 1px);background-size:68px 68px;mask-image:linear-gradient(90deg,#000,transparent 88%)}
+button,input,textarea,select{font:inherit}button,a,label{-webkit-tap-highlight-color:transparent}button{color:inherit}a{color:inherit}
+.ambient{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(150px);opacity:.12;pointer-events:none;z-index:-2}.ambient-one{background:#187bc4;top:8%;left:12%}.ambient-two{background:#52b7ff;right:-8%;bottom:-10%}
+/* Top command bar */
+.header{position:fixed;z-index:120;top:0;left:var(--rail);right:0;height:var(--top);padding:0 clamp(22px,3vw,52px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(3,9,17,.94),rgba(5,14,25,.8));backdrop-filter:blur(22px)}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;min-width:0}.brand-logo{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 0 10px #399be9)}.brand-text h1{font:800 17px Orbitron,sans-serif;letter-spacing:2.4px}.brand-text p{margin-top:4px;color:#9bcfff;font-size:8px;letter-spacing:2.5px}.header-right{display:flex;align-items:center;gap:22px}.header-status{color:#a8bfd3;font-size:9px;font-weight:700;letter-spacing:1.8px;white-space:nowrap}.header-status i,.status-dot,.hud-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#63e7bd;box-shadow:0 0 12px #63e7bd;margin-right:8px}.social-link{padding:11px 15px;border:1px solid rgba(124,192,255,.38);color:#b9e2ff;text-decoration:none;font:700 9px Orbitron;letter-spacing:1.2px;transition:.25s}.social-link:hover{background:#163b5d;box-shadow:var(--glow)}.menu-toggle{display:none;border:1px solid var(--line);background:#0a1b2c;padding:8px 11px;border-radius:6px;font-size:20px}
+/* Fixed left command rail */
+.side-rail{position:fixed;z-index:130;left:0;top:0;bottom:0;width:var(--rail);padding:23px 16px 20px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(4,12,22,.98),rgba(3,8,15,.98));border-right:1px solid var(--line);box-shadow:12px 0 40px rgba(0,0,0,.2)}
+.rail-brand{height:176px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);margin:-2px 0 27px;position:relative}.rail-brand:after{content:"";position:absolute;bottom:-1px;left:20%;width:60%;height:1px;background:linear-gradient(90deg,transparent,#75bdff,transparent);box-shadow:0 0 12px #4ca9ff}.rail-brand img{width:155px;height:155px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(55,153,255,.45));animation:logoHover 6s ease-in-out infinite}.rail-label{padding:0 12px 15px;color:#5f819f;font:700 8px Orbitron;letter-spacing:3px}.side-rail nav{display:flex;flex-direction:column;gap:7px}.nav-btn{width:100%;min-height:48px;display:flex;align-items:center;gap:14px;padding:11px 13px;text-align:left;border:1px solid transparent;border-radius:7px;background:transparent;color:#91a8bd;font:700 9px Orbitron;letter-spacing:1.2px;cursor:pointer;position:relative;isolation:isolate;transition:color .25s,border-color .25s,background .25s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.nav-btn:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:linear-gradient(105deg,rgba(52,140,220,.23),rgba(20,57,90,.04));opacity:0;transform:scaleX(.8);transform-origin:left;transition:.35s}.nav-btn:hover{color:#eaf6ff;border-color:rgba(112,185,246,.22);transform:translateX(3px)}.nav-btn:hover:before,.nav-btn.active:before{opacity:1;transform:scaleX(1)}.nav-icon{width:23px;height:23px;display:grid;place-items:center;color:#8bcaff;font-size:18px;transition:transform .4s cubic-bezier(.2,.8,.2,1),text-shadow .3s}.nav-btn.active{color:#fff;border-color:rgba(122,196,255,.55);box-shadow:inset 3px 0 #9bd8ff,0 0 25px rgba(54,144,224,.15),inset 0 0 20px rgba(60,148,223,.08);animation:navMorph .48s cubic-bezier(.2,.85,.25,1)}.nav-btn.active .nav-icon{color:#d7f0ff;transform:scale(1.17) rotate(7deg);text-shadow:0 0 15px #6cbcff}@keyframes navMorph{0%{border-radius:22px;transform:scale(.94) translateX(-5px);filter:blur(2px)}55%{border-radius:4px;transform:scale(1.025) translateX(2px)}100%{border-radius:7px;transform:scale(1);filter:blur(0)}}.rail-footer{margin-top:auto;padding:17px 12px 0;border-top:1px solid var(--line);color:#7790a8;font-size:8px;line-height:1.9;letter-spacing:1.6px}.rail-footer strong{display:block;color:#c3e4ff;font:700 9px Orbitron;letter-spacing:2px;margin-bottom:8px}.rail-socials{display:flex;gap:14px;margin-top:13px;color:#90caff;font-weight:700;font-size:13px}
+main,footer{margin-left:var(--rail)}main{padding-top:var(--top);position:relative;z-index:1}.section{display:none;min-height:calc(100svh - var(--top));padding:clamp(42px,6vw,86px) clamp(25px,5vw,76px);position:relative;overflow:hidden}.section.active{display:flex;align-items:center;justify-content:center;animation:sectionMorph .7s cubic-bezier(.18,.75,.25,1)}@keyframes sectionMorph{0%{opacity:0;transform:translateY(18px) scale(.987);filter:blur(5px)}65%{opacity:1;transform:translateY(-2px) scale(1.004);filter:blur(0)}100%{opacity:1;transform:none}}
+/* Homepage hero */
+#home{min-height:calc(100svh - var(--top));padding:0 clamp(22px,4.2vw,65px);isolation:isolate}.hero-bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 75% 48%,rgba(20,100,177,.18),transparent 42%),linear-gradient(90deg,rgba(2,7,14,.2),rgba(2,7,14,.04) 70%,rgba(2,7,14,.3))}.hero-container{width:100%;max-width:1540px;min-height:calc(100svh - var(--top));display:grid;grid-template-columns:minmax(390px,.85fr) minmax(460px,1.15fr);align-items:center;gap:10px;position:relative}.hero-content{position:relative;z-index:4;padding:34px 0 68px}.status{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid rgba(117,190,255,.28);background:rgba(17,53,83,.26);color:#b8dfff;font:700 8px Orbitron;letter-spacing:1.8px;margin-bottom:29px}.status-dot{width:6px;height:6px}.eyebrow{color:#91ceff;font:700 9px Orbitron;letter-spacing:3.5px;margin-bottom:16px}.hero-content h1{font:900 clamp(42px,5.4vw,78px)/.98 Cinzel,serif;letter-spacing:-2px;text-shadow:0 3px 22px rgba(76,153,226,.3)}.hero-content h1 span{display:inline-block;margin-top:5px;background:linear-gradient(180deg,#fff 4%,#9ccfff 35%,#377eb8 58%,#e6f6ff 73%,#4c8dbd 100%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 5px 12px rgba(69,159,238,.22));font-size:clamp(54px,6.3vw,91px);letter-spacing:-3px}.hero-motto{margin-top:22px;color:#d6ebff;font:800 italic 10px Orbitron;letter-spacing:2.7px}.hero-description{max-width:475px;margin-top:22px;color:#9db1c5;font-size:13px;line-height:1.95;white-space:pre-line}.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:29px}.primary-btn,.outline-btn{min-height:47px;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border:1px solid rgba(139,205,255,.68);font:800 9px Orbitron;letter-spacing:1.1px;cursor:pointer;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s}.primary-btn{color:#06101b;background:linear-gradient(120deg,#d4edff,#70b9f3 55%,#3989ce);box-shadow:0 0 23px rgba(85,170,244,.18)}.outline-btn{color:#d6eaff;background:rgba(7,19,32,.68);border-color:rgba(137,191,237,.42)}.primary-btn:hover,.outline-btn:hover{transform:translateY(-3px);box-shadow:0 0 30px rgba(85,169,246,.34);border-color:#d4efff}.outline-btn:hover{background:rgba(28,79,121,.48)}.hero-stats{display:flex;gap:0;max-width:560px;margin-top:44px;padding:15px 0;border-top:1px solid rgba(128,187,235,.25);border-bottom:1px solid rgba(128,187,235,.18);background:linear-gradient(90deg,rgba(10,29,48,.58),transparent)}.hero-stats div{min-width:120px;display:flex;flex-direction:column;gap:5px;padding:0 22px;border-right:1px solid rgba(125,185,236,.24)}.hero-stats div:first-child{padding-left:5px}.hero-stats div:last-child{border:0}.hero-stats strong{font:800 23px Orbitron;color:#c7e8ff;text-shadow:0 0 15px rgba(93,174,244,.35)}.hero-stats span{font:700 8px Orbitron;color:#809ab3;letter-spacing:1.6px}
+.hero-emblem{position:relative;min-height:min(720px,calc(100svh - 120px));display:flex;align-items:center;justify-content:center;isolation:isolate}.hero-portal-art{width:clamp(520px,62vw,980px);max-width:125%;height:auto;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 34px rgba(49,144,255,.18));animation:portalIdle 9s ease-in-out infinite;mask-image:radial-gradient(ellipse at 50% 50%,#000 48%,rgba(0,0,0,.92) 67%,transparent 82%)}@keyframes portalIdle{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 28px rgba(49,144,255,.16))}50%{transform:translateY(-10px) scale(1.012);filter:drop-shadow(0 0 44px rgba(49,144,255,.28))}}.portal-hud{position:absolute;z-index:3;padding:10px 13px;border:1px solid rgba(117,190,255,.28);background:rgba(4,15,26,.68);backdrop-filter:blur(12px);color:#9dc8eb;font:700 8px Orbitron;letter-spacing:1.5px}.portal-hud-top{top:15%;right:4%}.portal-hud-bottom{bottom:14%;right:4%;display:flex;flex-direction:column;gap:7px}.portal-hud-bottom strong{color:#e1f4ff;font-size:10px}.hero-footer{position:absolute;bottom:19px;left:0;right:0;display:flex;justify-content:space-between;color:#65809b;font:700 8px Orbitron;letter-spacing:2px}.hero-footer span:last-child{color:#91b7d8}
+/* Ambient motion */
+.ambient-scene{position:fixed;z-index:0;inset:var(--top) 0 0 var(--rail);overflow:hidden;pointer-events:none;opacity:.7}.debris{position:absolute;width:19px;height:19px;border:1px solid rgba(165,217,255,.42);background:linear-gradient(135deg,rgba(190,231,255,.22),rgba(17,51,83,.05));clip-path:polygon(50% 0,100% 35%,76% 100%,18% 82%,0 28%);filter:drop-shadow(0 0 8px rgba(80,166,255,.4));animation:debrisFloat 15s ease-in-out infinite}.debris-one{top:18%;right:12%;width:26px;height:26px}.debris-two{top:65%;right:28%;animation-delay:-5s}.debris-three{top:39%;left:12%;width:10px;height:10px;animation-delay:-9s}@keyframes debrisFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:18px -26px;rotate:85deg}}.trace{position:absolute;width:120px;height:1px;background:linear-gradient(90deg,transparent,rgba(105,189,255,.85),transparent);box-shadow:0 0 10px rgba(75,167,255,.5);transform:rotate(-30deg);animation:tracePass 10s linear infinite}.trace-one{top:28%;right:-150px}.trace-two{top:72%;right:-180px;animation-delay:-5.5s;width:85px}@keyframes tracePass{0%{translate:0 0;opacity:0}12%{opacity:.8}48%{translate:-65vw 32vh;opacity:0}100%{translate:-65vw 32vh;opacity:0}}
+/* Section system */
+.section-container{width:100%;max-width:1220px}.section-heading{margin-bottom:38px}.section-heading h2{font:800 clamp(32px,4.3vw,57px)/1.15 Cinzel,serif;letter-spacing:-1px;margin-bottom:12px}.section-heading h2 span{color:#91cbff;text-shadow:0 0 20px rgba(84,162,235,.2)}.section-heading>p:last-child{color:var(--muted);font-size:13px;line-height:1.8}.glass-card,.member-card,.achievement-card,.tryout-form,.application-record{background:linear-gradient(145deg,rgba(15,33,50,.92),rgba(5,13,23,.96));border:1px solid rgba(119,178,226,.2);box-shadow:0 18px 48px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.025);backdrop-filter:blur(14px)}.glass-card{padding:28px}.glass-card h3{font:700 16px Orbitron;margin:18px 0}.glass-card p{color:#a5b8ca;font-size:13px;line-height:1.95}.glass-card:hover,.member-card:hover,.achievement-card:hover{border-color:rgba(121,194,255,.65);box-shadow:var(--glow);transform:translateY(-4px)}.card-number{font:700 8px Orbitron;color:#8fd0ff;letter-spacing:2.4px}.about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}.about-main{grid-row:span 2}.motto-highlight{color:#b8dfff!important;font:700 19px Cinzel!important}.value-list{padding-left:18px;color:#a7bbcd;font-size:13px;line-height:2.4}.member-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.member-card{padding:22px 15px;text-align:center;cursor:pointer;transition:.3s}.member-photo{width:104px;height:104px;object-fit:cover;border-radius:50%;border:2px solid #77bdff;margin-bottom:17px;background:#102338;box-shadow:0 0 22px rgba(72,154,225,.14)}.member-card h3{font:700 13px Orbitron;margin-bottom:8px}.member-card p{font-size:10px;color:#9db2c6}.member-game{display:inline-block;margin-top:15px;color:#8fcfff;font-size:8px;letter-spacing:1.5px}.section-note{color:#7892aa;margin-top:22px;font-size:10px;line-height:1.8}.modal{display:none;position:fixed;inset:0;z-index:250;background:rgba(0,5,12,.82);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modal-content{position:relative;width:100%;max-width:450px;padding:38px;background:linear-gradient(145deg,#10243a,#050d17);border:1px solid #7dc6ff;text-align:center;box-shadow:0 0 55px rgba(58,147,224,.2);animation:sectionMorph .35s ease}.modal-close{position:absolute;right:15px;top:10px;background:none;border:0;color:white;font-size:29px;cursor:pointer}.modal-avatar{width:95px;height:95px;margin:0 auto 24px;border-radius:50%;overflow:hidden;border:2px solid #7dc6ff;background:#102338}.modal-avatar img{width:100%;height:100%;object-fit:cover}.modal-content h2{font:700 23px Orbitron;margin:12px 0}.modal-content p{color:#a9bdce;font-size:12px;line-height:1.8}.modal-role{color:#92ceff!important;margin-bottom:12px}.modal-games{color:#8ccfff;margin-top:20px;font-size:10px}.timeline{position:relative;margin-left:12px;border-left:2px solid #5da9e9;padding-left:32px}.timeline-item{position:relative;margin-bottom:38px}.timeline-item:before{content:"";position:absolute;width:11px;height:11px;left:-39px;top:4px;border-radius:50%;background:#a4dfff;box-shadow:0 0 15px #54aaff}.timeline-item span{color:#8fcfff;font:700 8px Orbitron;letter-spacing:2px}.timeline-item h3{font:700 15px Orbitron;margin:11px 0}.timeline-item p{max-width:660px;color:#a5b8ca;font-size:12px;line-height:1.85}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.gallery-card{height:220px;position:relative;overflow:hidden;border:1px solid var(--line);background:#081522}.gallery-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gallery-card:hover img{transform:scale(1.07)}.gallery-card div{position:absolute;bottom:0;left:0;right:0;padding:22px 13px 12px;background:linear-gradient(transparent,rgba(0,5,12,.9));font:700 8px Orbitron;letter-spacing:1.3px}.gallery-card button{position:absolute;right:10px;top:10px;border:1px solid #b6ddff;background:#06111d;color:white;padding:5px 9px;cursor:pointer}.gallery-admin{margin-top:25px}.upload-label{display:inline-flex;cursor:pointer}.tryout-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:25px;align-items:start}.tryout-info h3,.tryout-form h3{font:700 16px Orbitron;margin:19px 0}.tryout-info h4{font:700 10px Orbitron;margin:25px 0 9px}.recruitment-status{display:flex;align-items:center;margin-top:25px;color:#82e7c0;font:700 9px Orbitron;letter-spacing:1.3px}.tryout-form{display:flex;flex-direction:column;gap:11px;padding:28px}.tryout-form label,.admin-login-form label{color:#a9bfd1;font-size:10px}.tryout-form input:not([type=checkbox]),.tryout-form textarea,.tryout-form select,.admin-login-form input{width:100%;padding:13px 14px;color:#eff8ff;background:#040c15;border:1px solid rgba(112,174,226,.26);outline:none;border-radius:2px}.tryout-form input:focus,.tryout-form textarea:focus,.tryout-form select:focus,.admin-login-form input:focus{border-color:#82caff;box-shadow:0 0 0 3px rgba(95,174,241,.09)}.tryout-form select option{background:#0b1b2c}.tryout-form textarea{min-height:110px;resize:vertical}.consent{display:flex;align-items:flex-start;gap:9px;line-height:1.6}.consent input{margin-top:2px;accent-color:#68b7f4}#formMessage,#adminLoginMessage{min-height:17px;color:#a9dcff;font-size:11px;line-height:1.6}.admin-login{max-width:540px;margin-bottom:24px}.admin-login>p:not(.card-number){font-size:12px}.admin-login-form{display:grid;gap:9px;margin-top:17px}.admin-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.application-records{display:grid;gap:12px}.application-record{padding:18px;color:#a9bfd1;font-size:11px;line-height:1.8}.application-record strong{color:#bde3ff}.application-record button{margin-top:10px}.admin-section[hidden],[hidden]{display:none!important}
+footer{min-height:105px;padding:25px clamp(25px,5vw,76px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:rgba(2,8,15,.78)}.footer-brand{font:900 17px Orbitron;color:#9bd4ff;letter-spacing:2px}footer p,footer small,footer a{color:#829bb1;font-size:8px;letter-spacing:1.5px}footer a{text-decoration:none}
+/* Mystic portal intro */
+.portal-intro{position:fixed;inset:0;z-index:500;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 47%,rgba(15,59,99,.58),rgba(2,8,15,.98) 66%),#02060b;isolation:isolate}.portal-intro:before{content:"";position:absolute;inset:-20%;z-index:-2;background:url("assets/portal-scene.webp") center 48%/cover no-repeat;opacity:.43;filter:blur(2px) saturate(1.15);transform:scale(1.08);animation:portalBackdrop 18s ease-in-out infinite alternate}.portal-intro:after{content:"";position:absolute;z-index:-1;width:min(96vw,1000px);aspect-ratio:1;border:1px solid rgba(117,190,255,.18);border-radius:50%;box-shadow:0 0 100px rgba(56,151,235,.13),inset 0 0 100px rgba(56,151,235,.1);animation:slowSpin 50s linear infinite}.portal-stars{position:absolute;inset:0;opacity:.42;background-image:radial-gradient(2px 2px at 20% 30%,#d7efff 50%,transparent),radial-gradient(2px 2px at 75% 20%,#8bcfff 50%,transparent),radial-gradient(2px 2px at 80% 75%,#fff 50%,transparent),radial-gradient(1px 1px at 30% 80%,#9fd7ff 50%,transparent);background-size:370px 370px;animation:starDrift 22s linear infinite}.portal-content{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px;position:relative;z-index:2}.portal-label{color:#a9dcff;font:700 9px Orbitron;letter-spacing:4px;margin-bottom:26px}.portal-ring{position:relative;width:clamp(220px,29vw,320px);aspect-ratio:1;border:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 7%,#4a9de8 9%,#e4f6ff 11%,#327dc0 14%,transparent 18% 26%,#9bdcff 30%,#3a8cd3 34%,transparent 39% 49%,#e0f5ff 52%,#3b8ed7 57%,transparent 62% 73%,#74c7ff 78%,#246ba9 83%,transparent 89%);box-shadow:0 0 30px #3b9ce8,0 0 100px rgba(52,147,225,.46),inset 0 0 30px rgba(125,203,255,.28);animation:portalSpin 10s linear infinite,portalBreath 3.2s ease-in-out infinite}.portal-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;border:7px solid transparent;border-top-color:#d8f2ff;border-right-color:#5eaff0;border-bottom-color:#276aa8;border-left-color:#a7ddff;filter:drop-shadow(0 0 8px #69baff);animation:portalSpin 4s linear infinite reverse}.portal-ring:after{content:"";position:absolute;inset:23px;border-radius:50%;border:2px dashed rgba(190,231,255,.7);box-shadow:inset 0 0 28px rgba(79,169,245,.45);animation:portalSpin 17s linear infinite}.portal-ring-inner{position:absolute;inset:37px;border:1px solid rgba(175,224,255,.65);border-radius:50%;overflow:hidden;background:radial-gradient(ellipse,rgba(28,92,147,.92),rgba(7,22,38,.98) 57%,#02060b 78%);box-shadow:inset 0 0 45px #368ed0,inset 0 0 90px rgba(0,0,0,.9)}.portal-ring-inner:before,.portal-ring-inner:after{content:"";position:absolute;inset:-35%;border-radius:44%;background:conic-gradient(from 40deg,transparent,#83caff 12%,transparent 24%,rgba(28,113,183,.9) 37%,transparent 52%,#d7f2ff 64%,transparent 78%);filter:blur(7px);opacity:.8;animation:portalVortex 7s linear infinite}.portal-ring-inner:after{inset:-20%;opacity:.45;filter:blur(14px);animation-duration:11s;animation-direction:reverse}.portal-core{position:absolute;inset:0;display:grid;place-items:center;z-index:2}.portal-logo{width:clamp(95px,13vw,142px);height:auto;object-fit:contain;filter:drop-shadow(0 0 20px #77c5ff)}.portal-title{margin-top:32px;color:#f4faff;font:800 clamp(23px,3vw,36px) Cinzel;letter-spacing:2px;text-shadow:0 0 22px rgba(105,186,255,.55)}.portal-subtitle{margin-top:9px;color:#9abbd7;font-size:10px;letter-spacing:3px}.portal-enter-btn{display:flex;align-items:center;gap:20px;margin-top:26px;padding:15px 22px;border:1px solid #8ccfff;background:rgba(40,119,184,.16);color:#e8f6ff;font:800 9px Orbitron;letter-spacing:1.6px;cursor:pointer;box-shadow:0 0 24px rgba(76,167,241,.2);transition:.3s}.portal-enter-btn:hover{background:#277fbe;box-shadow:0 0 38px rgba(87,177,246,.65);transform:translateY(-2px)}.portal-arrow{font-size:15px}.portal-hint{margin-top:18px;color:#759ab8;font:700 8px Orbitron;letter-spacing:2px}.portal-bottom{position:absolute;bottom:25px;left:30px;right:30px;display:flex;justify-content:space-between;color:#7898b5;font:700 8px Orbitron;letter-spacing:3px}.portal-intro.opening{animation:portalSceneExit 1.85s cubic-bezier(.65,0,.25,1) forwards}.portal-intro.opening .portal-ring{animation:portalGateExpand 1.75s cubic-bezier(.2,.7,.15,1) forwards}.portal-intro.opening .portal-content{animation:portalContentExit .85s ease-in forwards}.portal-intro.opening .portal-stars{animation:starsRush 1.5s ease-in forwards}@keyframes portalSpin{to{transform:rotate(360deg)}}@keyframes portalVortex{to{transform:rotate(360deg) scale(1.12)}}@keyframes portalBreath{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.22)}}@keyframes portalBackdrop{to{transform:scale(1.16) rotate(2deg);opacity:.62}}@keyframes slowSpin{to{transform:rotate(360deg)}}@keyframes starDrift{to{background-position:370px 740px}}@keyframes portalGateExpand{0%{transform:scale(1) rotate(0);opacity:1}45%{transform:scale(1.35) rotate(80deg);opacity:1}100%{transform:scale(8) rotate(210deg);opacity:0;filter:blur(8px)}}@keyframes portalSceneExit{0%,45%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;backdrop-filter:blur(14px)}}@keyframes portalContentExit{to{opacity:0;transform:scale(.82);filter:blur(8px)}}@keyframes starsRush{to{transform:scale(1.8);opacity:0}}@keyframes logoHover{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:1180px){:root{--rail:198px}.side-rail{padding-inline:12px}.rail-brand{height:150px}.rail-brand img{width:135px;height:135px}.hero-container{grid-template-columns:minmax(340px,.9fr) minmax(360px,1.1fr)}.hero-portal-art{width:clamp(450px,58vw,760px)}.member-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){:root{--rail:76px}.side-rail{padding:18px 9px}.rail-brand{height:92px;margin-bottom:20px}.rail-brand img{width:66px;height:66px}.rail-label,.rail-footer,.nav-btn>span:not(.nav-icon){display:none}.nav-btn{justify-content:center;padding:12px 7px;min-height:48px}.nav-icon{font-size:20px}.hero-container{grid-template-columns:minmax(300px,.95fr) minmax(300px,1.05fr)}.hero-content h1{font-size:clamp(38px,5vw,58px)}.hero-content h1 span{font-size:clamp(48px,6vw,70px)}.hero-portal-art{width:clamp(390px,58vw,620px)}.portal-hud{font-size:7px}.about-grid{grid-template-columns:1fr 1fr}.tryout-layout{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){:root{--rail:0px;--top:68px}.header{padding:0 16px}.brand-logo{width:39px;height:39px}.brand-text h1{font-size:14px}.brand-text p{font-size:7px}.header-status,.social-link{display:none}.menu-toggle{display:block}.side-rail{top:var(--top);bottom:auto;left:0;width:100%;height:auto;padding:0;border:0;background:transparent;pointer-events:none}.rail-brand,.rail-label,.rail-footer{display:none}.side-rail nav{display:none;position:absolute;top:0;left:0;right:0;padding:12px;background:rgba(4,12,22,.98);border-bottom:1px solid var(--line);pointer-events:auto;box-shadow:0 18px 30px rgba(0,0,0,.35)}.side-rail nav.show{display:flex}.nav-btn{display:flex;justify-content:flex-start;padding:12px 15px}.nav-btn>span:not(.nav-icon){display:inline}.ambient-scene{inset:var(--top) 0 0}main,footer{margin-left:0}.section{padding:55px 6%}#home{padding:0 6%}.hero-container{grid-template-columns:1fr;gap:0;padding:32px 0 65px}.hero-content{padding:20px 0 0}.hero-content h1{font-size:clamp(39px,11vw,61px)}.hero-content h1 span{font-size:clamp(49px,13vw,75px)}.hero-description{font-size:12px}.hero-emblem{grid-row:1;min-height:320px;margin:-10px -20px -30px}.hero-portal-art{width:min(112vw,520px);max-width:112%}.portal-hud-top{top:12%;right:3%}.portal-hud-bottom{bottom:11%;right:4%}.hero-footer{bottom:15px;font-size:7px}.hero-stats{margin-top:30px}.hero-stats div{min-width:0;flex:1;padding:0 12px}.hero-stats strong{font-size:19px}.about-grid,.tryout-layout{grid-template-columns:1fr}.about-main{grid-row:auto}.member-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.member-card{padding:18px 10px}.member-photo{width:84px;height:84px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-card{height:165px}.section-heading{margin-bottom:28px}.section-heading h2{font-size:34px}.portal-ring{width:225px}.portal-ring-inner{inset:30px}.portal-bottom{left:16px;right:16px;font-size:7px}footer{padding:22px 6%}}
+@media(max-width:390px){.hero-content h1{font-size:35px}.hero-content h1 span{font-size:45px}.hero-stats div{padding:0 8px}.hero-stats strong{font-size:16px}.hero-stats span{font-size:7px}.gallery{grid-template-columns:1fr}.gallery-card{height:210px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.debris,.trace{display:none}}
+
+/* =========================================================
+   1MMORTAL FINISH PASS — COMMAND CENTER / ARC-LIGHT SYSTEM
+   ========================================================= */
+:root{--ice:#9bd5ff;--ice2:#e5f5ff;--line:rgba(125,194,255,.25);--rail:226px}
+::selection{background:rgba(77,160,232,.45);color:#fff}
+body{background-color:#030812}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.17;background:radial-gradient(ellipse at 50% 0%,rgba(66,150,220,.14),transparent 55%),linear-gradient(135deg,transparent 48%,rgba(118,191,255,.04) 49%,transparent 50%);background-size:auto,42px 42px}
+.header{box-shadow:0 10px 35px rgba(0,0,0,.18)}
+.brand-logo{width:46px;height:46px}
+.side-rail{padding-top:14px}
+.rail-brand{height:194px;flex-direction:column;gap:7px;text-decoration:none;color:#eff8ff;margin-bottom:24px}
+.rail-brand img{width:150px;height:140px;object-fit:contain;filter:drop-shadow(0 0 17px rgba(65,161,255,.5));animation:logoHover 7s ease-in-out infinite}
+.rail-brand>span{font:900 13px Orbitron;letter-spacing:3px;text-shadow:0 0 18px rgba(108,183,255,.5)}
+.rail-brand>small{font:700 7px Inter;letter-spacing:2px;color:#7898b5}
+.rail-label{margin-top:0}
+.nav-btn{min-height:50px;border-radius:3px}
+.nav-btn.active{background:linear-gradient(105deg,rgba(44,124,190,.22),rgba(7,22,38,.15));box-shadow:inset 3px 0 #a8dcff,0 0 24px rgba(54,144,224,.14),inset 0 0 20px rgba(60,148,223,.1)}
+.nav-btn:focus-visible,.primary-btn:focus-visible,.outline-btn:focus-visible,.social-link:focus-visible{outline:2px solid #d9f2ff;outline-offset:3px}
+.rail-footer{position:relative}
+.rail-footer:before{content:"";position:absolute;top:-1px;left:20%;width:60%;height:1px;background:linear-gradient(90deg,transparent,#8bcfff,transparent);box-shadow:0 0 12px #4ca9ff}
+.ambient-scene{z-index:0;pointer-events:none;opacity:.85}
+.debris{filter:drop-shadow(0 0 10px rgba(116,190,255,.32))}
+.trace{opacity:.6;filter:blur(.2px)}
+.section-container{width:100%;max-width:1320px;margin:0 auto}
+.section:not(#home){background:radial-gradient(ellipse at 85% 12%,rgba(20,86,145,.12),transparent 38%),linear-gradient(180deg,rgba(3,10,18,.34),rgba(3,9,16,.74))}
+.section-heading{position:relative;margin-bottom:42px;padding-bottom:22px;border-bottom:1px solid rgba(120,184,235,.2)}
+.section-heading:after{content:"";position:absolute;left:0;bottom:-1px;width:125px;height:1px;background:linear-gradient(90deg,#a8dcff,transparent);box-shadow:0 0 12px #69baff}
+.section-heading h2{font:800 clamp(32px,4vw,54px)/1.08 Cinzel,serif;letter-spacing:-.7px;text-shadow:0 4px 24px rgba(76,153,226,.2)}
+.section-heading h2 span{background:linear-gradient(180deg,#fff,#8ccfff 50%,#347eb7);background-clip:text;-webkit-background-clip:text;color:transparent}
+.section-heading>p:last-child{margin-top:13px;color:#92aabe;font-size:12px;letter-spacing:.3px}
+.glass-card,.member-card,.timeline-item,.gallery-card,.tryout-form,.application-record,.admin-login{border:1px solid rgba(125,194,255,.2);background:linear-gradient(145deg,rgba(12,31,50,.86),rgba(4,13,23,.9));box-shadow:inset 0 1px rgba(221,242,255,.035),0 16px 42px rgba(0,0,0,.18);backdrop-filter:blur(12px)}
+.glass-card{position:relative;overflow:hidden}
+.glass-card:before,.member-card:before{content:"";position:absolute;top:0;left:0;width:85px;height:1px;background:linear-gradient(90deg,#b7e3ff,transparent);box-shadow:0 0 12px #64b8ff}
+.glass-card h3,.tryout-info h3{color:#e8f5ff;font:800 17px Orbitron;letter-spacing:1px}
+.glass-card p{color:#a8bbce;font-size:12px;line-height:1.9}
+.card-number{color:#7db9e8;font:700 8px Orbitron;letter-spacing:2px}
+.motto-highlight{color:#d8efff!important;font:700 clamp(17px,2vw,23px) Cinzel;line-height:1.6!important}
+.value-list{list-style:none;display:grid;gap:11px;margin-top:17px}
+.value-list li{position:relative;padding-left:19px;color:#b5c9dc;font-size:11px;line-height:1.5}
+.value-list li:before{content:"✦";position:absolute;left:0;color:#8dcbff;text-shadow:0 0 10px #56aaf2}
+.about-grid{gap:18px}
+.about-grid .about-main{grid-row:span 2}
+.about-grid .glass-card{padding:clamp(22px,3vw,34px)}
+.about-grid .about-main p{margin-top:18px;max-width:720px}
+.member-tools{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:-15px 0 22px}
+.member-search-wrap{display:flex;align-items:center;gap:10px;width:min(100%,360px);padding:0 14px;border:1px solid rgba(125,194,255,.24);background:rgba(5,17,29,.78);color:#9ed4ff}
+.member-search-wrap span{font-size:22px}
+.member-search-wrap input{width:100%;height:42px;border:0;outline:0;background:transparent;color:#eef8ff;font-size:11px}
+.member-search-wrap input::placeholder{color:#69839b}
+.member-total{color:#7898b5;font:700 8px Orbitron;letter-spacing:1.6px;white-space:nowrap}
+.member-total strong{color:#d8efff;font-size:15px;margin-right:5px}
+.member-grid{gap:17px}
+.member-card{position:relative;min-height:230px;border-radius:3px;cursor:pointer;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.member-card:hover{transform:translateY(-7px);border-color:rgba(154,214,255,.65);box-shadow:0 18px 38px rgba(0,0,0,.35),0 0 24px rgba(66,155,230,.12)}
+.member-photo{border:1px solid rgba(151,210,255,.4);box-shadow:0 0 22px rgba(63,149,221,.15)}
+.member-card h3{font:800 14px Orbitron;letter-spacing:1px}
+.member-card p{color:#9bcdf5;font:700 8px Orbitron;letter-spacing:1px}
+.member-game{color:#728da6;font-size:9px}
+.modal{backdrop-filter:blur(12px);background:rgba(0,5,11,.82)}
+.modal-content{border:1px solid rgba(146,207,255,.5);background:linear-gradient(145deg,#10283d,#040c16);box-shadow:0 0 55px rgba(45,137,215,.2)}
+.modal-avatar{border:1px solid #8bcfff;box-shadow:0 0 25px rgba(88,171,239,.25)}
+.history-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-12px 0 35px}
+.history-overview>div{display:flex;align-items:center;gap:13px;padding:17px 19px;border:1px solid rgba(125,194,255,.19);background:linear-gradient(100deg,rgba(11,34,55,.8),rgba(5,16,27,.56))}
+.history-overview strong{color:#cdeaff;font:800 23px Orbitron;text-shadow:0 0 14px rgba(101,178,244,.35)}
+.history-overview span{color:#7898b5;font:700 8px Orbitron;letter-spacing:1.4px}
+.timeline{position:relative;gap:18px}
+.timeline:before{background:linear-gradient(#8bcfff,rgba(89,157,218,.12));box-shadow:0 0 12px rgba(94,176,245,.3)}
+.timeline-item{position:relative;padding:24px 27px;border-radius:3px}
+.timeline-item:before{border-color:#a6dcff;background:#0a1d30;box-shadow:0 0 17px #59aaf0}
+.timeline-item span{color:#84c5f6;font:700 8px Orbitron;letter-spacing:1.5px}
+.timeline-item h3{margin:10px 0;color:#e5f4ff;font:800 15px Orbitron;letter-spacing:1px}
+.timeline-item p{color:#91aabe;font-size:11px;line-height:1.8}
+.achievement-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:-12px 0 24px}
+.achievement-intro p{max-width:490px;color:#91aabe;font-size:11px;line-height:1.7}
+.achievement-chip{padding:9px 12px;border:1px solid rgba(140,203,255,.35);color:#b8e1ff;font:700 8px Orbitron;letter-spacing:1.5px;background:rgba(22,64,98,.25)}
+.gallery{gap:17px}
+.gallery-card{position:relative;isolation:isolate;border-radius:3px;overflow:hidden;cursor:zoom-in;transition:transform .35s,border-color .35s,box-shadow .35s}
+.gallery-card:hover{transform:translateY(-5px);border-color:rgba(153,215,255,.7);box-shadow:0 0 25px rgba(64,153,232,.16)}
+.gallery-card img{transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s}
+.gallery-card:hover img{transform:scale(1.06);filter:saturate(1.12) brightness(1.08)}
+.gallery-card>div{background:linear-gradient(0deg,rgba(1,7,13,.96),rgba(2,10,18,.08));font:700 8px Orbitron;letter-spacing:1px}
+.gallery-card:after{content:"↗";position:absolute;top:12px;right:12px;width:28px;height:28px;display:grid;place-items:center;border:1px solid rgba(198,231,255,.4);background:rgba(3,12,21,.68);color:#d9f1ff;opacity:0;transition:opacity .25s}
+.gallery-card:hover:after{opacity:1}
+.gallery-admin{margin-top:22px;padding:20px;border:1px dashed rgba(125,194,255,.3);background:rgba(5,17,29,.4)}
+.lightbox{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;flex-direction:column;gap:15px;padding:5vw;background:rgba(0,4,9,.94);backdrop-filter:blur(16px)}
+.lightbox.open{display:flex;animation:sectionMorph .3s ease}
+.lightbox img{max-width:min(100%,1100px);max-height:78vh;object-fit:contain;border:1px solid rgba(145,209,255,.45);box-shadow:0 0 50px rgba(55,143,220,.2)}
+.lightbox p{color:#b9dfff;font:700 10px Orbitron;letter-spacing:1.4px}
+.lightbox-close{position:absolute;top:24px;right:30px;width:42px;height:42px;border:1px solid var(--line);background:#071728;color:white;font-size:27px;cursor:pointer}
+.tryout-layout{gap:20px;align-items:stretch}
+.tryout-info{padding:clamp(24px,3vw,36px)}
+.tryout-info>p:not(.card-number){margin-top:17px;color:#a8bbce;font-size:12px;line-height:1.8}
+.tryout-perks{display:grid;gap:10px;margin-top:28px}
+.tryout-perks>div{display:grid;grid-template-columns:34px 1fr;align-items:center;column-gap:10px;padding:12px;border:1px solid rgba(125,194,255,.15);background:rgba(7,23,38,.48)}
+.tryout-perks span{grid-row:span 2;color:#76b8ed;font:800 12px Orbitron}
+.tryout-perks strong{color:#d9efff;font:700 8px Orbitron;letter-spacing:1.1px}
+.tryout-perks small{margin-top:4px;color:#7894ad;font-size:9px}
+.tryout-form{gap:10px;padding:clamp(22px,3vw,36px);border-radius:3px}
+.form-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.secure-note{color:#79c6a9;font:700 7px Orbitron;letter-spacing:1px}
+.tryout-form h3{font-size:16px;letter-spacing:1.4px}
+.tryout-form label{margin-top:4px;font:700 8px Orbitron;letter-spacing:1px}
+.tryout-form input:not([type=checkbox]),.tryout-form textarea,.tryout-form select{border-radius:2px;min-height:45px;font-size:11px}
+.tryout-form textarea{min-height:118px}
+.tryout-form button{margin-top:6px}
+.tryout-form button:disabled{opacity:.55;cursor:wait;transform:none}
+.consent{font:500 9px Inter!important;letter-spacing:0!important;line-height:1.6}
+.admin-login{padding:28px}
+.admin-login h3{margin:10px 0;color:#e6f5ff;font:800 17px Orbitron}
+.admin-login>p:not(.card-number){color:#91aabe;line-height:1.8}
+.admin-login-form{gap:11px}
+.admin-login-form label{font:700 8px Orbitron;letter-spacing:1px}
+.admin-login-form input{min-height:44px}
+.admin-actions{gap:10px}
+.application-record{border-radius:3px}
+.application-record strong{font:800 12px Orbitron}
+.application-record p{margin-top:6px;color:#9db4c9}
+.application-record small{display:block;margin-top:8px;color:#718da7}
+footer{position:relative;border-top:1px solid rgba(125,194,255,.2);background:linear-gradient(90deg,#040c15,#061525);text-align:center}
+footer:before{content:"";position:absolute;top:-1px;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,#a8dcff,transparent);box-shadow:0 0 15px #68baff}
+.footer-brand{background:linear-gradient(#fff,#85c9ff 55%,#2d6eaa);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none}
+footer p{color:#9cb8d2;font:700 8px Orbitron;letter-spacing:2px}
+footer a{color:#9fd5ff;font:700 8px Orbitron;letter-spacing:1px}
+footer small{color:#607d98}
+/* Respect reduced-motion preferences and preserve readable content. */
+@media(max-width:1180px){.rail-brand{height:174px}.rail-brand img{width:130px;height:120px}}
+@media(max-width:900px){.rail-brand{height:95px;margin-bottom:20px}.rail-brand img{width:64px;height:62px}.rail-brand>span,.rail-brand>small{display:none}.side-rail{padding-top:15px}.member-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.rail-brand{display:none}.side-rail nav{top:0}.member-tools{align-items:stretch;flex-direction:column}.member-search-wrap{width:100%}.history-overview{grid-template-columns:1fr;gap:8px}.history-overview>div{padding:12px 15px}.achievement-intro{align-items:flex-start;flex-direction:column;gap:10px}.achievement-intro p{max-width:none}.section-heading{padding-bottom:17px}.section-heading h2{font-size:clamp(28px,8vw,38px)}.tryout-perks{gap:7px}.form-heading{align-items:flex-start;flex-direction:column}.member-card{min-height:210px}}
+@media(max-width:420px){.member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.member-card{min-height:190px}.member-photo{width:76px;height:76px}.member-card h3{font-size:11px}.member-card p{font-size:7px}.history-overview strong{font-size:18px}}
+
+.hero-portal-art{transform:translate(var(--pointer-x,0px),var(--pointer-y,0px));transition:transform .25s ease-out}
+.application-record{display:grid;gap:7px}.application-record .record-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.application-status{display:inline-flex;align-items:center;padding:6px 9px;border:1px solid rgba(134,200,255,.25);color:#a9d9ff;background:rgba(30,84,126,.18);font:700 8px Orbitron;letter-spacing:1px}.application-status[data-status="accepted"]{color:#a6f1ce;border-color:rgba(111,224,170,.35)}.application-status[data-status="declined"]{color:#ffb4b4;border-color:rgba(255,132,132,.3)}.record-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}.record-controls select{min-height:38px;padding:0 12px;background:#061524;color:#dcefff;border:1px solid rgba(125,194,255,.28);font:700 8px Orbitron;letter-spacing:.7px}
+.cloud-remove{position:absolute;z-index:4;top:10px;left:10px;width:29px;height:29px;border:1px solid rgba(255,170,170,.55);background:rgba(35,8,14,.82);color:#ffd5d5;font-size:20px;cursor:pointer;opacity:.85}.cloud-remove:hover{background:#67242d;opacity:1}
+
+/* ==========================================================
+   1MMORTAL PORTAL ENTRANCE — ELECTRIC ARC / DIMENSIONAL DIVE
+   This block intentionally overrides only the intro layer.
+   ========================================================== */
+body.portal-active { overflow: hidden; }
+
+.portal-intro::before,
+.portal-intro::after { content:none !important; }
+.portal-intro {
+    isolation: isolate;
+    background: #020711;
+    color: #eff8ff;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .25s linear, visibility .25s linear;
+}
+.portal-backdrop,
+.portal-backdrop::before,
+.portal-backdrop::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.portal-backdrop {
+    z-index: 0;
+    background:
+      radial-gradient(ellipse at 50% 43%, rgba(13,48,91,.42), transparent 42%),
+      radial-gradient(ellipse at 50% 100%, rgba(4,29,57,.55), transparent 58%),
+      linear-gradient(180deg,#02050b 0%,#030a16 52%,#01040a 100%);
+}
+.portal-backdrop::before {
+    content: "";
+    background: radial-gradient(ellipse at center, transparent 25%, rgba(0,0,0,.34) 72%, #01030a 100%);
+}
+.portal-backdrop::after {
+    content: "";
+    opacity: .18;
+    background-image: linear-gradient(rgba(107,174,231,.08) 1px, transparent 1px), linear-gradient(90deg,rgba(107,174,231,.08) 1px,transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse at center, black, transparent 72%);
+}
+.portal-stars {
+    z-index: 0;
+    opacity: .34;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%,#d9efff 50%,transparent 100%),
+      radial-gradient(2px 2px at 78% 18%,#80caff 50%,transparent 100%),
+      radial-gradient(1px 1px at 84% 72%,#fff 50%,transparent 100%),
+      radial-gradient(1px 1px at 24% 80%,#70baff 50%,transparent 100%),
+      radial-gradient(2px 2px at 55% 11%,#fff 50%,transparent 100%);
+    background-size: 310px 280px;
+    animation: portalStarDrift 34s linear infinite;
+}
+.portal-particles { position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; }
+.portal-content {
+    z-index: 2;
+    width: min(100%, 820px);
+    padding: clamp(16px,3vh,30px) 22px 26px;
+    gap: 0;
+    transform: translateY(-1vh);
+}
+.portal-label {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:13px;
+    margin:0 0 clamp(17px,2.5vh,28px);
+    color:#9bcfff;
+    font:700 9px/1 Orbitron,sans-serif;
+    letter-spacing:4px;
+    text-shadow:0 0 18px rgba(77,169,255,.7);
+}
+.portal-label span { width:34px;height:1px;background:linear-gradient(90deg,transparent,#80caff);box-shadow:0 0 10px #53aaff; }
+.portal-label span:last-child { transform:scaleX(-1); }
+
+.portal-stage {
+    position:relative;
+    width:clamp(270px, min(48vw, 48vh), 470px);
+    aspect-ratio:1;
+    display:grid;
+    place-items:center;
+    margin:0 auto;
+    transform:translateZ(0);
+    filter:drop-shadow(0 0 28px rgba(22,117,230,.18));
+    will-change:transform,filter;
+}
+.portal-aura {
+    position:absolute;
+    inset:-18%;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(38,133,255,.19) 0 32%,rgba(20,96,196,.1) 48%,transparent 70%);
+    filter:blur(22px);
+    animation:portalAuraPulse 3.6s ease-in-out infinite;
+}
+.portal-orbit {
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+}
+.portal-orbit-one {
+    inset:-6.5%;
+    border:1px solid rgba(103,183,255,.34);
+    box-shadow:0 0 20px rgba(57,147,255,.2),inset 0 0 20px rgba(57,147,255,.1);
+    border-left-color:rgba(174,224,255,.8);
+    border-bottom-color:rgba(44,126,255,.08);
+    animation:portalOrbit 16s linear infinite;
+}
+.portal-orbit-two {
+    inset:-12%;
+    border:1px dashed rgba(74,155,255,.35);
+    border-top-color:rgba(187,230,255,.85);
+    border-right-color:rgba(65,148,255,.1);
+    filter:drop-shadow(0 0 8px rgba(69,158,255,.5));
+    animation:portalOrbit 25s linear infinite reverse;
+}
+.portal-rune-orbit {
+    position:absolute;
+    inset:-2.8%;
+    border-radius:50%;
+    background:repeating-conic-gradient(from 0deg,rgba(154,216,255,.9) 0deg 1deg,transparent 1.1deg 7deg);
+    mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+    opacity:.55;
+    filter:drop-shadow(0 0 4px rgba(82,171,255,.85));
+    animation:portalOrbit 42s linear infinite;
+}
+.portal-ring {
+    position:relative;
+    width:86%;
+    height:86%;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    box-shadow:none;
+    animation:portalRingBreath 4.4s ease-in-out infinite;
+    isolation:isolate;
+}
+.portal-ring::before {
+    content:"";
+    position:absolute;
+    inset:-1.7%;
+    border-radius:50%;
+    background:conic-gradient(from 0deg,transparent 0deg,#4d9fff 22deg,#e4f8ff 38deg,#247aff 56deg,transparent 83deg,#72c5ff 126deg,#eafaff 145deg,#287cff 168deg,transparent 205deg,#50a8ff 258deg,#eafaff 280deg,#1d6fff 310deg,transparent 360deg);
+    mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 8px));
+    filter:blur(1px) drop-shadow(0 0 9px #3e9aff) drop-shadow(0 0 25px rgba(36,126,255,.9));
+    animation:portalOrbit 7.5s linear infinite;
+}
+.portal-ring::after {
+    content:"";
+    position:absolute;
+    inset:2.5%;
+    border-radius:50%;
+    background:conic-gradient(from 190deg,transparent 0deg,rgba(181,230,255,.9) 18deg,transparent 42deg,rgba(47,139,255,.95) 95deg,transparent 126deg,rgba(204,242,255,.95) 184deg,transparent 213deg,rgba(48,139,255,.9) 270deg,transparent 310deg);
+    mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 2px));
+    filter:blur(2px) drop-shadow(0 0 11px #58b4ff);
+    animation:portalOrbit 4.5s linear infinite reverse;
+}
+.portal-ring-inner {
+    position:absolute;
+    inset:5.5%;
+    display:block;
+    overflow:hidden;
+    border:1px solid rgba(122,196,255,.5);
+    border-radius:50%;
+    background:#020918;
+    box-shadow:inset 0 0 30px rgba(30,125,255,.42),0 0 18px rgba(75,167,255,.28);
+}
+.portal-vortex {
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    border-radius:50%;
+    background:
+      radial-gradient(ellipse at 50% 50%,rgba(0,4,14,.98) 0 13%,rgba(4,21,49,.96) 31%,transparent 68%),
+      conic-gradient(from 0deg,rgba(21,89,177,.2),rgba(53,151,255,.45),rgba(2,9,25,.1),rgba(31,107,213,.4),rgba(2,8,22,.1),rgba(21,89,177,.2));
+    box-shadow:inset 0 0 55px rgba(13,96,204,.4);
+}
+.portal-vortex::before,
+.portal-vortex::after,
+.portal-vortex-swirl {
+    content:"";
+    position:absolute;
+    inset:-12%;
+    border-radius:50%;
+    background:conic-gradient(from 15deg,transparent 0 22%,rgba(57,151,255,.18) 28%,rgba(145,213,255,.5) 34%,transparent 43% 59%,rgba(39,128,255,.32) 67%,transparent 76% 100%);
+    filter:blur(7px);
+    animation:portalVortexSpin 8s linear infinite;
+}
+.portal-vortex::after {
+    inset:8%;
+    opacity:.72;
+    filter:blur(3px);
+    animation-duration:5.2s;
+    animation-direction:reverse;
+}
+.portal-vortex-swirl {
+    inset:18%;
+    opacity:.8;
+    filter:blur(5px);
+    animation-duration:3.8s;
+}
+.portal-vortex-core {
+    position:absolute;
+    inset:31%;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(0,2,9,.98) 0 30%,rgba(5,28,62,.8) 60%,rgba(21,110,219,.12) 100%);
+    box-shadow:0 0 30px rgba(18,105,218,.25),inset 0 0 28px #000;
+}
+.portal-core {
+    position:absolute;
+    z-index:3;
+    inset:22%;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(126,197,255,.26);
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(1,8,19,.78),rgba(1,7,16,.42) 68%,transparent 72%);
+    box-shadow:0 0 28px rgba(55,151,255,.16),inset 0 0 25px rgba(55,151,255,.12);
+}
+.portal-logo {
+    display:block;
+    width:75%;
+    height:75%;
+    object-fit:contain;
+    filter:drop-shadow(0 0 9px rgba(100,181,255,.7)) drop-shadow(0 0 25px rgba(33,116,255,.5));
+    animation:portalLogoFloat 4.2s ease-in-out infinite;
+}
+.portal-spark {
+    position:absolute;
+    z-index:4;
+    width:5px;height:5px;
+    border-radius:50%;
+    background:#eafaff;
+    box-shadow:0 0 7px 3px #70baff,0 0 20px 7px rgba(49,139,255,.8);
+}
+.portal-spark-one { top:14%;left:22%;animation:portalSpark 2.6s ease-in-out infinite; }
+.portal-spark-two { top:72%;right:13%;animation:portalSpark 3.2s .6s ease-in-out infinite; }
+.portal-spark-three { top:30%;right:10%;animation:portalSpark 2.9s 1.1s ease-in-out infinite; }
+
+.portal-title {
+    margin:clamp(18px,2.6vh,28px) 0 0;
+    color:#edf8ff;
+    font:800 clamp(19px,2.3vw,27px)/1.25 Orbitron,sans-serif;
+    letter-spacing:clamp(2px,.45vw,5px);
+    text-shadow:0 0 14px rgba(94,178,255,.55),0 0 36px rgba(31,112,225,.3);
+}
+.portal-subtitle {
+    margin-top:9px;
+    color:#8eaac5;
+    font:500 9px/1.5 Inter,sans-serif;
+    letter-spacing:3px;
+}
+.portal-enter-btn {
+    position:relative;
+    overflow:hidden;
+    margin-top:clamp(18px,2.5vh,27px);
+    min-width:226px;
+    justify-content:space-between;
+    padding:15px 19px;
+    gap:26px;
+    border:1px solid rgba(126,201,255,.72);
+    border-radius:2px;
+    background:linear-gradient(110deg,rgba(14,66,117,.72),rgba(5,19,38,.9));
+    color:#eaf7ff;
+    font:700 9px Orbitron,sans-serif;
+    letter-spacing:2px;
+    box-shadow:0 0 18px rgba(46,144,255,.2),inset 0 0 18px rgba(63,153,255,.08);
+    transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease;
+}
+.portal-enter-btn::before {
+    content:"";
+    position:absolute;
+    top:-80%;bottom:-80%;left:-35%;width:22%;
+    transform:rotate(22deg);
+    background:linear-gradient(90deg,transparent,rgba(221,246,255,.28),transparent);
+    transition:left .65s ease;
+}
+.portal-enter-btn:hover {
+    transform:translateY(-2px);
+    border-color:#d5f1ff;
+    background:linear-gradient(110deg,rgba(22,100,171,.82),rgba(5,24,48,.95));
+    box-shadow:0 0 28px rgba(64,157,255,.38),inset 0 0 22px rgba(92,180,255,.12);
+}
+.portal-enter-btn:hover::before { left:120%; }
+.portal-enter-btn:disabled { cursor:wait; opacity:.9; }
+.portal-arrow { color:#a9ddff;font-size:17px; }
+.portal-hint {
+    margin-top:13px;
+    color:#6685a4;
+    font:600 7px Orbitron,sans-serif;
+    letter-spacing:2.5px;
+    animation:portalHint 2.8s ease-in-out infinite;
+}
+.portal-bottom {
+    z-index:2;
+    left:clamp(16px,3vw,42px);
+    right:clamp(16px,3vw,42px);
+    bottom:clamp(14px,2.4vh,24px);
+    color:#55718f;
+    font:600 8px Orbitron,sans-serif;
+    letter-spacing:2px;
+}
+
+/* Click = energy charge, accelerated rotation, then a camera dive through the core. */
+.portal-intro.opening { pointer-events:none; animation:portalWorldFade 2.35s cubic-bezier(.65,0,.25,1) forwards; }
+.portal-intro.opening .portal-stage { animation:portalCameraDive 2.25s cubic-bezier(.55,.02,.2,1) forwards; }
+.portal-intro.opening .portal-ring { animation:portalRingCharge .82s ease-in-out 1 forwards; }
+.portal-intro.opening .portal-aura { animation:portalAuraCharge 1.1s ease-out forwards; }
+.portal-intro.opening .portal-content > :not(.portal-stage) { animation:portalCopyVanish .55s ease-in forwards; }
+.portal-intro.opening .portal-stars { animation:portalStarRush 1.8s ease-in forwards; }
+.portal-intro.opening .portal-rune-orbit,
+.portal-intro.opening .portal-orbit-one,
+.portal-intro.opening .portal-orbit-two { animation-duration:1.1s; }
+.portal-intro.opening .portal-vortex::before,
+.portal-intro.opening .portal-vortex::after,
+.portal-intro.opening .portal-vortex-swirl { animation-duration:1.1s; }
+.portal-intro.opening .portal-bottom { animation:portalCopyVanish .5s ease-in forwards; }
+.portal-intro.closed { opacity:0;visibility:hidden;pointer-events:none; }
+
+@keyframes portalOrbit { to { transform:rotate(360deg); } }
+@keyframes portalVortexSpin { to { transform:rotate(360deg) scale(1.08); } }
+@keyframes portalStarDrift { to { background-position:310px 280px; } }
+@keyframes portalAuraPulse { 0%,100%{transform:scale(.94);opacity:.65} 50%{transform:scale(1.08);opacity:1} }
+@keyframes portalRingBreath { 0%,100%{transform:scale(.985);filter:brightness(.92)} 50%{transform:scale(1.025);filter:brightness(1.22)} }
+@keyframes portalLogoFloat { 0%,100%{transform:translateY(0) scale(.98)} 50%{transform:translateY(-5px) scale(1.025)} }
+@keyframes portalSpark { 0%,100%{opacity:.35;transform:scale(.7)} 50%{opacity:1;transform:scale(1.5)} }
+@keyframes portalHint { 0%,100%{opacity:.55} 50%{opacity:1} }
+@keyframes portalRingCharge { 0%{transform:scale(1);filter:brightness(1)} 55%{transform:scale(1.13);filter:brightness(2.4)} 100%{transform:scale(1.2);filter:brightness(3.2)} }
+@keyframes portalAuraCharge { to{transform:scale(2.5);opacity:1;filter:blur(34px)} }
+@keyframes portalCopyVanish { to{opacity:0;filter:blur(8px);transform:translateY(10px) scale(.94)} }
+@keyframes portalStarRush { to{transform:scale(2.8);opacity:0} }
+@keyframes portalCameraDive {
+    0%{transform:scale(1);filter:brightness(1) saturate(1)}
+    24%{transform:scale(1.12);filter:brightness(1.55) saturate(1.35)}
+    55%{transform:scale(2.8);filter:brightness(1.8) saturate(1.55)}
+    100%{transform:scale(9.5);filter:brightness(1.65) saturate(1.3)}
+}
+@keyframes portalWorldFade {
+    0%,68%{opacity:1;visibility:visible;background-color:#020711}
+    100%{opacity:0;visibility:hidden;background-color:#020711}
+}
+@keyframes websiteReveal {
+    from{opacity:0;transform:scale(1.025);filter:blur(5px)}
+    to{opacity:1;transform:scale(1);filter:blur(0)}
+}
+
+@media(max-height:720px) and (min-width:601px) {
+    .portal-stage { width:clamp(230px, min(38vw, 42vh), 340px); }
+    .portal-label { margin-bottom:10px; }
+    .portal-title { margin-top:12px; }
+    .portal-enter-btn { margin-top:12px; }
+    .portal-hint { margin-top:8px; }
+}
+@media(max-width:600px) {
+    .portal-content { padding:12px 16px 24px;transform:translateY(-2vh); }
+    .portal-stage { width:min(76vw, 39vh, 360px); }
+    .portal-label { font-size:8px;letter-spacing:3px;margin-bottom:17px; }
+    .portal-title { max-width:330px;font-size:clamp(16px,5vw,21px);letter-spacing:2px; }
+    .portal-subtitle { font-size:8px;letter-spacing:2px; }
+    .portal-bottom { font-size:7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .portal-stars,.portal-ring,.portal-orbit,.portal-rune-orbit,.portal-vortex::before,.portal-vortex::after,.portal-vortex-swirl,.portal-logo,.portal-aura,.portal-hint,.portal-spark { animation:none!important; }
+    .portal-intro.opening { animation:portalWorldFade 1.1s ease forwards; }
+    .portal-intro.opening .portal-stage { animation:portalCameraDive 1.1s ease-in forwards; }
+}
+
+/* TRYOUT SURVEY — recruitment questionnaire */
+.survey-intro{margin:0 0 8px;color:#91aabe;font-size:11px;line-height:1.8}
+.survey-section{display:grid;gap:10px;padding:19px 0;border-top:1px solid rgba(125,194,255,.16)}
+.survey-section-title{display:flex;align-items:center;gap:13px;margin-bottom:5px}
+.survey-section-title>span{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(125,194,255,.35);background:rgba(46,119,178,.13);color:#a9dcff;font:800 11px Orbitron}
+.survey-section-title strong{display:block;color:#d9efff;font:700 10px Orbitron;letter-spacing:1.4px}
+.survey-section-title small{display:block;margin-top:4px;color:#718da7;font-size:9px}
+.tryout-form label em,.tryout-form label small{float:right;color:#78bdeF;font:700 7px Orbitron;letter-spacing:.6px;font-style:normal}
+.survey-two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.survey-two-col>div{display:grid;gap:8px;align-content:start}
+.survey-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tryout-form .survey-option{display:flex;align-items:center;gap:9px;min-height:42px;margin:0;padding:9px 11px;border:1px solid rgba(125,194,255,.16);background:rgba(5,17,29,.68);color:#a9bfd1;font:500 9px Inter;letter-spacing:0;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.tryout-form .survey-option:has(input:checked){border-color:rgba(116,190,255,.7);background:rgba(48,119,178,.18);color:#e0f3ff}
+.tryout-form .survey-option input{width:14px;height:14px;flex:0 0 14px;margin:0;accent-color:#76c5ff}
+.tryout-form .consent{display:flex;gap:9px;align-items:flex-start;font:500 9px Inter;letter-spacing:0;line-height:1.7}
+.tryout-form .consent input{margin-top:2px;accent-color:#76c5ff}
+@media(max-width:680px){.survey-two-col{grid-template-columns:1fr}.survey-options{grid-template-columns:1fr 1fr}.tryout-form label em{float:none;display:block;margin-top:4px}}
+@media(max-width:420px){.survey-options{grid-template-columns:1fr}}
+
+
+/* ==========================================================
+   1MMORTAL PORTAL — RESTORED DIMENSIONAL BACKDROP + SMOOTH DIVE
+   The scene artwork is restored behind the existing animated gateway.
+   ========================================================== */
+.portal-backdrop {
+    background:
+        linear-gradient(180deg, rgba(1,5,13,.12) 0%, rgba(1,7,17,.20) 54%, rgba(1,5,12,.42) 100%),
+        url("assets/portal-scene.webp") center 48% / cover no-repeat,
+        radial-gradient(ellipse at 50% 43%, rgba(13,48,91,.55), transparent 48%),
+        linear-gradient(180deg,#02050b 0%,#030a16 52%,#01040a 100%);
+}
+.portal-backdrop::before {
+    background:
+        radial-gradient(ellipse at 50% 48%, transparent 18%, rgba(0,4,12,.12) 54%, rgba(0,0,0,.62) 100%),
+        linear-gradient(90deg, rgba(0,4,12,.18), transparent 24%, transparent 76%, rgba(0,4,12,.18));
+}
+.portal-backdrop::after {
+    opacity:.23;
+    background-image:
+        radial-gradient(2px 2px at 14% 28%, rgba(205,239,255,.9) 45%, transparent 100%),
+        radial-gradient(1px 1px at 82% 17%, rgba(105,181,255,.9) 45%, transparent 100%),
+        radial-gradient(2px 2px at 76% 79%, rgba(225,246,255,.8) 45%, transparent 100%),
+        linear-gradient(rgba(107,174,231,.055) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(107,174,231,.055) 1px,transparent 1px);
+    background-size: 270px 230px, 310px 260px, 360px 310px, 72px 72px, 72px 72px;
+    mask-image: radial-gradient(ellipse at center, black 12%, transparent 78%);
+}
+.portal-stage {
+    width:clamp(310px, min(55vw, 58vh), 560px);
+    filter:drop-shadow(0 0 34px rgba(22,117,230,.25));
+    will-change:transform,opacity;
+}
+.portal-aura {
+    inset:-24%;
+    background:
+        radial-gradient(circle, rgba(70,160,255,.25) 0 24%, rgba(30,115,255,.16) 42%, rgba(8,45,110,.08) 58%, transparent 73%);
+}
+.portal-ring {
+    box-shadow:0 0 26px rgba(54,150,255,.28), 0 0 72px rgba(36,126,255,.2);
+}
+.portal-ring::before {
+    filter:blur(1px) drop-shadow(0 0 12px #3e9aff) drop-shadow(0 0 34px rgba(36,126,255,.95));
+}
+.portal-ring::after {
+    filter:blur(1px) drop-shadow(0 0 15px rgba(88,180,255,.95));
+}
+.portal-vortex {
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(0,3,13,.98) 0 10%, rgba(4,19,47,.93) 24%, transparent 64%),
+        conic-gradient(from 0deg, rgba(21,89,177,.18), rgba(53,151,255,.62), rgba(2,9,25,.12), rgba(31,107,213,.56), rgba(2,8,22,.12), rgba(21,89,177,.18));
+}
+.portal-vortex::before,
+.portal-vortex::after,
+.portal-vortex-swirl {
+    background:conic-gradient(from 15deg,
+        transparent 0 12%,
+        rgba(57,151,255,.18) 18%,
+        rgba(145,213,255,.82) 24%,
+        rgba(31,116,255,.32) 29%,
+        transparent 38% 54%,
+        rgba(39,128,255,.48) 63%,
+        rgba(193,232,255,.62) 69%,
+        transparent 78% 100%);
+}
+.portal-vortex::before { filter:blur(5px); }
+.portal-vortex::after { filter:blur(2px); }
+.portal-vortex-swirl { filter:blur(3px); }
+.portal-intro.opening {
+    animation:portalWorldFade 2.15s cubic-bezier(.2,.72,.18,1) forwards;
+    will-change:opacity;
+}
+.portal-intro.opening .portal-stage {
+    animation:portalCameraDive 2.1s cubic-bezier(.18,.72,.16,1) forwards;
+    transform-origin:50% 50%;
+}
+.portal-intro.opening .portal-ring {
+    animation:portalRingCharge 1.35s cubic-bezier(.2,.7,.18,1) forwards;
+}
+.portal-intro.opening .portal-aura {
+    animation:portalAuraCharge 1.45s ease-out forwards;
+}
+.portal-intro.opening .portal-rune-orbit,
+.portal-intro.opening .portal-orbit-one,
+.portal-intro.opening .portal-orbit-two {
+    animation-duration:1.45s;
+}
+.portal-intro.opening .portal-vortex::before,
+.portal-intro.opening .portal-vortex::after,
+.portal-intro.opening .portal-vortex-swirl {
+    animation-duration:1.35s;
+}
+@keyframes portalCameraDive {
+    0%   { transform:translate3d(0,0,0) scale(1); opacity:1; }
+    28%  { transform:translate3d(0,0,0) scale(1.18); opacity:1; }
+    62%  { transform:translate3d(0,0,0) scale(2.7); opacity:1; }
+    100% { transform:translate3d(0,0,0) scale(6.4); opacity:0; }
+}
+@keyframes portalWorldFade {
+    0%,62% { opacity:1; visibility:visible; }
+    100% { opacity:0; visibility:hidden; }
+}
+@keyframes portalRingCharge {
+    0% { transform:scale(1); opacity:1; }
+    55% { transform:scale(1.12); opacity:1; }
+    100% { transform:scale(1.22); opacity:.94; }
+}
+@keyframes portalAuraCharge {
+    0% { transform:scale(1); opacity:.72; }
+    100% { transform:scale(2.2); opacity:0; }
+}
+@media(max-width:680px) {
+    .portal-stage { width:min(88vw, 48vh, 410px); }
+    .portal-backdrop { background-position:center center; }
+    .portal-aura { filter:blur(16px); }
+    .portal-ring::before { filter:drop-shadow(0 0 8px #3e9aff) drop-shadow(0 0 20px rgba(36,126,255,.8)); }
+    .portal-intro.opening .portal-stage { animation-duration:2.1s; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .portal-intro.opening { animation-duration:1.2s; }
+    .portal-intro.opening .portal-stage { animation-duration:1.2s; }
+}
+
+
+/* ==========================================================
+   1MMORTAL — ORBITING SPARKS + CENTER-IRIS MORPH ENTRY
+   Final portal-only override: keeps the circle and logo, then
+   opens the center like an expanding dimensional aperture.
+   ========================================================== */
+.portal-intro {
+    background:#010611;
+    contain:paint;
+}
+.portal-backdrop {
+    background:
+      linear-gradient(180deg,rgba(1,5,13,.08),rgba(1,7,17,.18) 52%,rgba(1,5,12,.36)),
+      url("assets/portal-scene.webp") center 48%/cover no-repeat,
+      #010611;
+}
+.portal-stage {
+    cursor:pointer;
+    outline:none;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+}
+.portal-stage:focus-visible {
+    filter:drop-shadow(0 0 28px rgba(90,180,255,.75));
+}
+.portal-particles { z-index:3; }
+.portal-stage { z-index:4; }
+.portal-ring-inner {
+    isolation:isolate;
+    transform:translateZ(0);
+}
+.portal-ring-inner::before {
+    content:"";
+    position:absolute;
+    z-index:5;
+    inset:-2%;
+    border-radius:50%;
+    pointer-events:none;
+    opacity:0;
+    transform:scale(.015);
+    background:
+      radial-gradient(circle,
+        #ffffff 0 2.5%,
+        #dff5ff 5%,
+        #79c7ff 10%,
+        #267fff 19%,
+        #0750c6 34%,
+        rgba(1,8,24,.98) 67%,
+        #010611 100%);
+    box-shadow:0 0 26px rgba(171,225,255,.9),0 0 90px rgba(41,133,255,.85);
+    will-change:transform,opacity;
+}
+.portal-ring-inner::after {
+    content:"";
+    position:absolute;
+    z-index:4;
+    inset:0;
+    border-radius:50%;
+    pointer-events:none;
+    opacity:.28;
+    background:repeating-conic-gradient(
+      from 0deg,
+      rgba(190,232,255,.0) 0deg 7deg,
+      rgba(169,221,255,.42) 7.5deg 8deg,
+      transparent 8.5deg 16deg
+    );
+    mask:radial-gradient(farthest-side,transparent 72%,#000 74%);
+}
+.portal-ring::before {
+    filter:drop-shadow(0 0 10px #3e9aff) drop-shadow(0 0 27px rgba(36,126,255,.92));
+}
+.portal-ring::after {
+    filter:drop-shadow(0 0 12px rgba(111,194,255,.95));
+}
+.portal-orbit-one { border-width:2px; }
+.portal-orbit-two { border-style:solid; border-width:1px; opacity:.8; }
+.portal-spark {
+    width:6px;
+    height:6px;
+    box-shadow:0 0 9px 3px #8bcfff,0 0 24px 9px rgba(49,139,255,.9);
+}
+.portal-intro.opening {
+    animation:portalMorphBackdrop 2.42s cubic-bezier(.16,.72,.12,1) forwards;
+}
+.portal-intro.opening .portal-stage {
+    animation:portalMorphDive 2.38s cubic-bezier(.16,.72,.12,1) forwards;
+    transform-origin:50% 50%;
+}
+.portal-intro.opening .portal-ring::before {
+    animation:portalEnergySurge .82s ease-in forwards;
+}
+.portal-intro.opening .portal-ring::after {
+    animation:portalEnergySurge .92s ease-in forwards;
+}
+.portal-intro.opening .portal-ring-inner::before {
+    animation:portalIrisBloom 2.28s cubic-bezier(.12,.72,.1,1) forwards;
+}
+.portal-intro.opening .portal-vortex,
+.portal-intro.opening .portal-vortex::before,
+.portal-intro.opening .portal-vortex::after,
+.portal-intro.opening .portal-vortex-swirl {
+    animation-duration:.72s;
+}
+.portal-intro.opening .portal-logo,
+.portal-intro.opening .portal-core {
+    animation:portalLogoIntoIris .42s ease-in forwards;
+}
+.portal-intro.opening .portal-orbit-one,
+.portal-intro.opening .portal-orbit-two,
+.portal-intro.opening .portal-rune-orbit {
+    animation-duration:.72s;
+}
+.portal-intro.opening .portal-aura {
+    animation:portalHaloBurst 1.45s ease-out forwards;
+}
+.portal-intro.opening .portal-content > :not(.portal-stage),
+.portal-intro.opening .portal-bottom {
+    animation:portalCopyVanish .42s ease-in forwards;
+}
+
+@keyframes portalMorphDive {
+    0%   { transform:translate3d(0,0,0) scale(1) rotate(0); opacity:1; }
+    20%  { transform:translate3d(0,0,0) scale(1.12) rotate(8deg); opacity:1; }
+    48%  { transform:translate3d(0,0,0) scale(2.25) rotate(24deg); opacity:1; }
+    78%  { transform:translate3d(0,0,0) scale(5.2) rotate(48deg); opacity:1; }
+    100% { transform:translate3d(0,0,0) scale(8.5) rotate(62deg); opacity:0; }
+}
+@keyframes portalMorphBackdrop {
+    0%,66% { opacity:1; visibility:visible; }
+    100% { opacity:0; visibility:hidden; }
+}
+@keyframes portalIrisBloom {
+    0%   { opacity:0; transform:scale(.015); }
+    12%  { opacity:1; transform:scale(.22); }
+    38%  { opacity:1; transform:scale(.72); }
+    68%  { opacity:1; transform:scale(1.8); }
+    100% { opacity:1; transform:scale(3.2); }
+}
+@keyframes portalEnergySurge {
+    0% { opacity:1; filter:brightness(1); }
+    45% { opacity:1; filter:brightness(3.1); }
+    100% { opacity:.2; filter:brightness(2.1); }
+}
+@keyframes portalLogoIntoIris {
+    to { opacity:0; transform:scale(.72); filter:blur(5px); }
+}
+@keyframes portalHaloBurst {
+    0% { transform:scale(1); opacity:.8; }
+    55% { transform:scale(1.8); opacity:1; }
+    100% { transform:scale(3.4); opacity:0; }
+}
+@media(max-width:680px) {
+    .portal-stage { width:min(82vw,46vh,390px); }
+    .portal-particles { opacity:.95; }
+    .portal-intro.opening .portal-stage { animation-duration:2.38s; }
+    .portal-intro.opening .portal-ring-inner::before { animation-duration:2.28s; }
+    .portal-aura { filter:blur(15px); }
+}
+@media(prefers-reduced-motion:reduce) {
+    .portal-stage { cursor:pointer; }
+    .portal-intro.opening { animation-duration:1.2s; }
+    .portal-intro.opening .portal-stage { animation-duration:1.2s; }
+    .portal-intro.opening .portal-ring-inner::before { animation-duration:1.1s; }
+}
+
+
+/* =========================================================
+   RESPONSIVE HEADER + PORTAL PERFORMANCE PASS
+   ========================================================= */
+.header {
+    min-width:0;
+}
+.brand {
+    flex:1 1 auto;
+    min-width:0;
+    overflow:hidden;
+}
+.brand-logo {
+    flex:0 0 auto;
+    width:42px;
+    height:42px;
+}
+.brand-text {
+    min-width:0;
+    overflow:hidden;
+}
+.brand-text h1,
+.brand-text p {
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+.header-right {
+    flex:0 0 auto;
+    min-width:max-content;
+}
+.menu-toggle {
+    flex:0 0 42px;
+    width:42px;
+    height:42px;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+}
+@media (max-width:680px) {
+    .header {
+        height:var(--top);
+        padding:0 12px;
+        gap:10px;
+        justify-content:space-between;
+    }
+    .brand {
+        gap:9px;
+        max-width:calc(100% - 52px);
+    }
+    .brand-logo {
+        width:36px;
+        height:36px;
+    }
+    .brand-text h1 {
+        font-size:clamp(11px,3.6vw,14px);
+        letter-spacing:clamp(1px,.45vw,2px);
+        line-height:1.2;
+    }
+    .brand-text p {
+        margin-top:3px;
+        font-size:clamp(6px,1.8vw,7px);
+        letter-spacing:clamp(1px,.55vw,2px);
+    }
+    .header-right {
+        gap:0;
+        margin-left:auto;
+    }
+    .menu-toggle {
+        display:flex;
+        position:relative;
+        z-index:150;
+        font-size:19px;
+    }
+    .side-rail {
+        z-index:140;
+    }
+    .side-rail nav {
+        top:0;
+        z-index:140;
+    }
+}
+
+/* Keep portal motion compositor-friendly: rotate rings and scale the stage,
+   avoid animating large blurred filters and full-screen backdrop filters. */
+.portal-intro {
+    isolation:isolate;
+    backface-visibility:hidden;
+}
+.portal-stage {
+    filter:none !important;
+    transform:translate3d(0,0,0);
+    will-change:transform,opacity;
+    contain:layout paint;
+}
+.portal-aura {
+    filter:none !important;
+    background:radial-gradient(circle,rgba(38,133,255,.24) 0 30%,rgba(20,96,196,.13) 48%,transparent 72%);
+    will-change:transform,opacity;
+}
+.portal-ring,
+.portal-ring::before,
+.portal-ring::after,
+.portal-orbit-one,
+.portal-orbit-two,
+.portal-rune-orbit,
+.portal-vortex::before,
+.portal-vortex::after,
+.portal-vortex-swirl {
+    will-change:transform;
+    backface-visibility:hidden;
+}
+.portal-ring {
+    animation:portalIdleSpin 18s linear infinite,portalIdlePulse 4.8s ease-in-out infinite;
+}
+.portal-ring::before { animation:portalIdleSpin 8s linear infinite reverse; }
+.portal-ring::after { animation:portalIdleSpin 26s linear infinite; }
+.portal-orbit-one { animation:portalIdleSpin 30s linear infinite; }
+.portal-orbit-two { animation:portalIdleSpin 42s linear infinite reverse; }
+.portal-rune-orbit { animation:portalIdleSpin 54s linear infinite; }
+.portal-vortex::before { animation:portalIdleSpin 18s linear infinite; }
+.portal-vortex::after { animation:portalIdleSpin 13s linear infinite reverse; }
+.portal-vortex-swirl { animation:portalIdleSpin 10s linear infinite; }
+.portal-logo { animation:portalLogoBreath 5s ease-in-out infinite; }
+.portal-stars { animation:portalStarsDrift 70s linear infinite; }
+
+@keyframes portalIdleSpin { to { transform:rotate(360deg); } }
+@keyframes portalIdlePulse {
+    0%,100% { box-shadow:0 0 24px rgba(59,156,232,.52),0 0 72px rgba(52,147,225,.28),inset 0 0 24px rgba(125,203,255,.2); }
+    50% { box-shadow:0 0 34px rgba(93,180,255,.72),0 0 90px rgba(52,147,225,.4),inset 0 0 30px rgba(125,203,255,.3); }
+}
+@keyframes portalLogoBreath {
+    0%,100% { transform:translate3d(0,0,0) scale(.985); }
+    50% { transform:translate3d(0,-2px,0) scale(1.02); }
+}
+@keyframes portalStarsDrift { to { background-position:310px 280px; } }
+
+/* A centered iris blooms, then the camera travels through the opening. */
+.portal-intro.opening {
+    animation:portalSmoothExit 2.38s cubic-bezier(.18,.72,.12,1) forwards;
+    will-change:opacity;
+}
+.portal-intro.opening .portal-content { animation:none !important; }
+.portal-intro.opening .portal-stage {
+    animation:portalSmoothDive 2.32s cubic-bezier(.16,.72,.12,1) forwards;
+    transform-origin:50% 50%;
+}
+.portal-intro.opening .portal-ring {
+    animation:portalEntrySpin 1.25s linear infinite;
+}
+.portal-intro.opening .portal-ring-inner::before {
+    animation:portalCenterIris 2.2s cubic-bezier(.12,.72,.1,1) forwards;
+}
+.portal-intro.opening .portal-ring-inner::after {
+    animation:portalCenterFlash 1.2s ease-out forwards;
+}
+.portal-intro.opening .portal-logo {
+    animation:portalLogoIntoLight .5s ease-in forwards;
+}
+.portal-intro.opening .portal-aura {
+    animation:portalAuraExpand 1.8s ease-out forwards;
+}
+.portal-intro.opening .portal-title,
+.portal-intro.opening .portal-subtitle,
+.portal-intro.opening .portal-label,
+.portal-intro.opening .portal-enter-btn,
+.portal-intro.opening .portal-hint,
+.portal-intro.opening .portal-bottom {
+    animation:portalTextFade .38s ease-in forwards;
+}
+@keyframes portalSmoothDive {
+    0% { transform:translate3d(0,0,0) scale(1); opacity:1; }
+    22% { transform:translate3d(0,0,0) scale(1.16); opacity:1; }
+    55% { transform:translate3d(0,0,0) scale(2.65); opacity:1; }
+    82% { transform:translate3d(0,0,0) scale(6.2); opacity:1; }
+    100% { transform:translate3d(0,0,0) scale(9.5); opacity:0; }
+}
+@keyframes portalSmoothExit {
+    0%,70% { opacity:1; visibility:visible; }
+    100% { opacity:0; visibility:hidden; }
+}
+@keyframes portalEntrySpin { to { transform:rotate(720deg); } }
+@keyframes portalCenterIris {
+    0% { opacity:0; transform:scale(.02); }
+    14% { opacity:1; transform:scale(.28); }
+    42% { opacity:1; transform:scale(.9); }
+    72% { opacity:1; transform:scale(1.9); }
+    100% { opacity:1; transform:scale(3.4); }
+}
+@keyframes portalCenterFlash {
+    0%,100% { opacity:.15; }
+    38% { opacity:.9; }
+}
+@keyframes portalLogoIntoLight {
+    to { opacity:0; transform:scale(.55); }
+}
+@keyframes portalAuraExpand {
+    0% { transform:scale(1); opacity:.6; }
+    55% { transform:scale(2.1); opacity:1; }
+    100% { transform:scale(3.5); opacity:0; }
+}
+@keyframes portalTextFade { to { opacity:0; transform:translate3d(0,8px,0); } }
+
+@media (max-width:680px) {
+    .portal-stage { width:min(78vw,42vh,350px); }
+    .portal-ring { box-shadow:0 0 22px rgba(59,156,232,.42),0 0 60px rgba(52,147,225,.24); }
+    .portal-aura { opacity:.75; }
+    .portal-intro.opening .portal-stage { animation-duration:2.32s; }
+}
+@media (prefers-reduced-motion:reduce) {
+    /* Keep a gentle, slow portal presence while reducing motion intensity. */
+    .portal-ring { animation-duration:36s,8s !important; }
+    .portal-ring::before,.portal-ring::after,
+    .portal-orbit-one,.portal-orbit-two,.portal-rune-orbit,
+    .portal-vortex::before,.portal-vortex::after,.portal-vortex-swirl,
+    .portal-stars,.portal-logo {
+        animation-duration:40s !important;
+        animation-iteration-count:infinite !important;
+    }
+    .portal-intro.opening { animation-duration:1.6s !important; }
+    .portal-intro.opening .portal-stage { animation-duration:1.55s !important; }
+    .portal-intro.opening .portal-ring-inner::before { animation-duration:1.5s !important; }
+}
+
+
+/* ==========================================================
+   FINAL POLISH — HOLLOW PORTAL RING + AMBIENT LIGHT STREAKS
+   ========================================================== */
+
+/* Keep the center transparent during the morph. Only the luminous
+   circular rim expands, so the transition reads as a hollow gateway
+   instead of a solid blue disc with a visible edge. */
+.portal-ring-inner::before {
+    inset:-4%;
+    opacity:0;
+    border-radius:50%;
+    background:
+      radial-gradient(circle,
+        transparent 0 56%,
+        rgba(2,12,28,.12) 59%,
+        rgba(30,112,220,.48) 62%,
+        rgba(159,222,255,.98) 64%,
+        #f1fbff 65%,
+        rgba(77,169,255,.98) 67%,
+        rgba(14,78,173,.82) 70%,
+        rgba(5,30,76,.28) 73%,
+        transparent 77% 100%);
+    box-shadow:
+      0 0 22px rgba(171,225,255,.72),
+      0 0 62px rgba(41,133,255,.48);
+    mix-blend-mode:screen;
+}
+.portal-intro.opening .portal-ring-inner::before {
+    animation:portalHollowIris 2.2s cubic-bezier(.12,.72,.1,1) forwards !important;
+}
+@keyframes portalHollowIris {
+    0%   { opacity:0; transform:scale(.12); }
+    12%  { opacity:1; transform:scale(.3); }
+    42%  { opacity:1; transform:scale(.9); }
+    72%  { opacity:.98; transform:scale(1.9); }
+    100% { opacity:.88; transform:scale(3.45); }
+}
+
+/* Additional ambient streaks live behind the site content, not over
+   buttons or text. Multiple short beams drift slowly across the scene. */
+.ambient-scene {
+    isolation:isolate;
+}
+.ambient-scene::before,
+.ambient-scene::after {
+    content:"";
+    position:absolute;
+    inset:-18%;
+    pointer-events:none;
+    z-index:0;
+}
+.ambient-scene::before {
+    opacity:.52;
+    background:
+      linear-gradient(112deg,transparent 0 48.9%,rgba(110,190,255,.0) 49.2%,rgba(135,207,255,.72) 49.8%,rgba(83,159,255,.12) 50.2%,transparent 51%) 8% 18%/230px 2px no-repeat,
+      linear-gradient(112deg,transparent 0 48.8%,rgba(110,190,255,.0) 49.2%,rgba(172,222,255,.8) 49.8%,rgba(83,159,255,.12) 50.2%,transparent 51%) 76% 31%/180px 2px no-repeat,
+      linear-gradient(112deg,transparent 0 48.8%,rgba(110,190,255,.0) 49.2%,rgba(108,186,255,.72) 49.8%,rgba(83,159,255,.12) 50.2%,transparent 51%) 42% 67%/260px 2px no-repeat,
+      linear-gradient(112deg,transparent 0 48.8%,rgba(110,190,255,.0) 49.2%,rgba(172,222,255,.72) 49.8%,rgba(83,159,255,.12) 50.2%,transparent 51%) 91% 82%/210px 2px no-repeat,
+      linear-gradient(112deg,transparent 0 48.8%,rgba(110,190,255,.0) 49.2%,rgba(108,186,255,.6) 49.8%,rgba(83,159,255,.12) 50.2%,transparent 51%) 19% 91%/150px 2px no-repeat;
+    filter:drop-shadow(0 0 5px rgba(70,157,255,.48));
+    animation:ambientBeamDrift 17s ease-in-out infinite alternate;
+}
+.ambient-scene::after {
+    opacity:.36;
+    background:
+      radial-gradient(ellipse,rgba(68,153,255,.18),transparent 68%) 15% 26%/190px 90px no-repeat,
+      radial-gradient(ellipse,rgba(92,178,255,.14),transparent 70%) 74% 61%/240px 110px no-repeat,
+      radial-gradient(ellipse,rgba(68,153,255,.14),transparent 68%) 48% 90%/180px 90px no-repeat;
+    animation:ambientGlowFloat 12s ease-in-out infinite alternate;
+}
+@keyframes ambientBeamDrift {
+    0% { transform:translate3d(1vw,-1vh,0); opacity:.28; }
+    45% { opacity:.58; }
+    100% { transform:translate3d(-2vw,2vh,0); opacity:.42; }
+}
+@keyframes ambientGlowFloat {
+    0% { transform:translate3d(0,0,0); opacity:.22; }
+    100% { transform:translate3d(1vw,-1.5vh,0); opacity:.48; }
+}
+@media(max-width:680px) {
+    .ambient-scene::before { opacity:.34; animation-duration:24s; }
+    .ambient-scene::after { opacity:.24; animation-duration:18s; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .ambient-scene::before,
+    .ambient-scene::after { animation:none; }
+}
+
+
+/* ==========================================================
+   1MMORTAL — CINEMATIC ENTRANCE REFINEMENT
+   Smooth acceleration, hollow aperture, no hard edge/flash.
+   ========================================================== */
+body.portal-transitioning {
+    overflow:hidden;
+}
+.portal-intro {
+    transform:translateZ(0);
+    backface-visibility:hidden;
+    will-change:opacity;
+}
+.portal-intro.opening {
+    pointer-events:none;
+    animation:immortalPortalFade 3.08s linear forwards !important;
+}
+.portal-intro.opening .portal-content {
+    animation:none !important;
+}
+.portal-intro.opening .portal-stage {
+    animation:immortalCameraThrough 3.02s cubic-bezier(.42,0,.78,.32) forwards !important;
+    transform-origin:50% 50%;
+    will-change:transform,opacity;
+}
+.portal-intro.opening .portal-ring {
+    animation:immortalRingWhirl 2.5s cubic-bezier(.3,0,.7,1) forwards !important;
+    will-change:transform;
+}
+.portal-intro.opening .portal-orbit-one {
+    animation:immortalOrbitWhirl 2.7s linear forwards !important;
+}
+.portal-intro.opening .portal-orbit-two {
+    animation:immortalOrbitWhirlReverse 2.7s linear forwards !important;
+}
+.portal-intro.opening .portal-rune-orbit {
+    animation:immortalOrbitWhirl 2.45s linear forwards !important;
+}
+.portal-intro.opening .portal-vortex::before {
+    animation:immortalVortexWhirl 2.2s cubic-bezier(.2,0,.8,1) forwards !important;
+}
+.portal-intro.opening .portal-vortex::after {
+    animation:immortalVortexWhirlReverse 2.35s cubic-bezier(.2,0,.8,1) forwards !important;
+}
+.portal-intro.opening .portal-vortex-swirl {
+    animation:immortalVortexWhirl 2.05s cubic-bezier(.2,0,.8,1) forwards !important;
+}
+.portal-intro.opening .portal-ring-inner {
+    overflow:visible !important;
+    border-color:transparent !important;
+    box-shadow:none !important;
+    background:transparent !important;
+}
+.portal-intro.opening .portal-ring-inner::before {
+    animation:immortalHollowAperture 2.85s cubic-bezier(.22,.68,.22,1) forwards !important;
+    will-change:transform,opacity;
+}
+.portal-intro.opening .portal-ring-inner::after {
+    animation:immortalInnerEnergy 1.65s ease-out forwards !important;
+}
+.portal-intro.opening .portal-logo,
+.portal-intro.opening .portal-core {
+    animation:immortalLogoDissolve .7s ease-in forwards !important;
+}
+.portal-intro.opening .portal-aura {
+    animation:immortalAuraBloom 2.1s ease-out forwards !important;
+}
+.portal-intro.opening .portal-title,
+.portal-intro.opening .portal-subtitle,
+.portal-intro.opening .portal-label,
+.portal-intro.opening .portal-enter-btn,
+.portal-intro.opening .portal-hint,
+.portal-intro.opening .portal-bottom {
+    animation:immortalInterfaceFade .55s ease-in forwards !important;
+}
+.portal-intro.opening .portal-stars {
+    animation:immortalStarsRush 2.6s cubic-bezier(.2,.6,.2,1) forwards !important;
+}
+
+/* Gradual camera acceleration with a long, stable middle phase.
+   The portal remains visible until the camera is almost through it. */
+@keyframes immortalCameraThrough {
+    0%   { transform:translate3d(0,0,0) scale(1); opacity:1; }
+    12%  { transform:translate3d(0,0,0) scale(1.035); opacity:1; }
+    28%  { transform:translate3d(0,0,0) scale(1.18); opacity:1; }
+    48%  { transform:translate3d(0,0,0) scale(1.65); opacity:1; }
+    67%  { transform:translate3d(0,0,0) scale(2.65); opacity:1; }
+    82%  { transform:translate3d(0,0,0) scale(4.45); opacity:.98; }
+    93%  { transform:translate3d(0,0,0) scale(6.8); opacity:.72; }
+    100% { transform:translate3d(0,0,0) scale(8.8); opacity:0; }
+}
+@keyframes immortalPortalFade {
+    0%,78% { opacity:1; visibility:visible; }
+    100% { opacity:0; visibility:hidden; }
+}
+@keyframes immortalRingWhirl {
+    0% { transform:rotate(0deg) scale(1); }
+    45% { transform:rotate(250deg) scale(1.035); }
+    100% { transform:rotate(690deg) scale(1.12); }
+}
+@keyframes immortalOrbitWhirl { to { transform:rotate(590deg); } }
+@keyframes immortalOrbitWhirlReverse { to { transform:rotate(-500deg); } }
+@keyframes immortalVortexWhirl { to { transform:rotate(610deg) scale(1.16); } }
+@keyframes immortalVortexWhirlReverse { to { transform:rotate(-470deg) scale(1.12); } }
+
+/* The iris is a luminous RING, not a filled disk. Its center stays
+   transparent so the actual page beneath becomes visible through it. */
+.portal-ring-inner::before {
+    inset:-7% !important;
+    border-radius:50% !important;
+    background:radial-gradient(circle,
+        transparent 0 56%,
+        rgba(12,67,133,.08) 58%,
+        rgba(37,128,230,.35) 61%,
+        rgba(165,224,255,.92) 63.2%,
+        #f3fbff 64.2%,
+        rgba(92,180,255,.98) 66%,
+        rgba(27,103,205,.78) 69%,
+        rgba(30,112,220,.12) 72%,
+        transparent 76% 100%) !important;
+    box-shadow:0 0 18px rgba(168,224,255,.72),0 0 54px rgba(43,137,255,.46) !important;
+    mix-blend-mode:screen;
+}
+@keyframes immortalHollowAperture {
+    0%   { opacity:0; transform:scale(.18) rotate(0deg); }
+    14%  { opacity:.9; transform:scale(.42) rotate(35deg); }
+    38%  { opacity:1; transform:scale(.9) rotate(115deg); }
+    66%  { opacity:.96; transform:scale(1.65) rotate(225deg); }
+    88%  { opacity:.82; transform:scale(2.7) rotate(315deg); }
+    100% { opacity:0; transform:scale(3.8) rotate(360deg); }
+}
+@keyframes immortalInnerEnergy {
+    0%,100% { opacity:.25; }
+    32% { opacity:.85; }
+    70% { opacity:.5; }
+}
+@keyframes immortalLogoDissolve {
+    0% { opacity:1; transform:scale(1); }
+    65% { opacity:.35; transform:scale(.88); }
+    100% { opacity:0; transform:scale(.76); }
+}
+@keyframes immortalAuraBloom {
+    0% { opacity:.5; transform:scale(1); }
+    55% { opacity:.9; transform:scale(1.7); }
+    100% { opacity:0; transform:scale(2.5); }
+}
+@keyframes immortalInterfaceFade {
+    to { opacity:0; transform:translate3d(0,10px,0); }
+}
+@keyframes immortalStarsRush {
+    0% { transform:scale(1); opacity:.34; }
+    75% { opacity:.55; }
+    100% { transform:scale(2.2); opacity:0; }
+}
+
+@media(max-width:680px) {
+    .portal-intro.opening .portal-stage {
+        animation-duration:3.02s !important;
+    }
+    .portal-intro.opening .portal-ring-inner::before {
+        animation-duration:2.85s !important;
+    }
+    .portal-intro.opening .portal-aura {
+        filter:none !important;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .portal-intro.opening {
+        animation-duration:1.8s !important;
+    }
+    .portal-intro.opening .portal-stage {
+        animation-duration:1.75s !important;
+    }
+    .portal-intro.opening .portal-ring-inner::before {
+        animation-duration:1.65s !important;
+    }
+}
+
+
+/* ==========================================================
+   1MMORTAL — MINIMAL LOADING SCREEN / ENERGY REVEAL
+   ========================================================== */
+.loading-screen {
+    position:fixed; inset:0; z-index:1000;
+    display:grid; place-items:center; overflow:hidden; isolation:isolate;
+    background:radial-gradient(ellipse at 50% 48%,rgba(12,48,91,.38),rgba(3,12,25,.72) 42%,#02060c 78%),#02060c;
+    opacity:1; visibility:visible;
+    transition:opacity .72s cubic-bezier(.22,.7,.2,1),visibility .72s;
+}
+.loading-screen::before,.loading-screen::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+}
+.loading-screen::before {
+    background:radial-gradient(circle at 50% 50%,rgba(39,133,255,.12),transparent 34%);
+    animation:loadingAmbient 5s ease-in-out infinite alternate;
+}
+.loading-screen::after {
+    opacity:.25;
+    background-image:radial-gradient(1px 1px at 18% 22%,#d9efff 50%,transparent 100%),radial-gradient(1px 1px at 79% 31%,#8ecaff 50%,transparent 100%),radial-gradient(1px 1px at 67% 78%,#d9efff 50%,transparent 100%),radial-gradient(1px 1px at 27% 73%,#8ecaff 50%,transparent 100%);
+}
+.loading-center {
+    position:relative; z-index:1; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; width:min(90vw,520px); text-align:center;
+}
+.loading-core {
+    position:relative; display:grid; place-items:center;
+    width:clamp(190px,34vw,270px); aspect-ratio:1; padding:0;
+    border:0; border-radius:50%;
+    background:radial-gradient(circle,rgba(5,19,38,.95) 0 42%,rgba(4,14,29,.5) 58%,transparent 72%);
+    cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+    isolation:isolate; transform:translateZ(0); outline:none;
+}
+.loading-core:focus-visible { outline:2px solid rgba(145,210,255,.9); outline-offset:12px; }
+.loading-logo {
+    position:relative; z-index:4; display:block; width:54%; max-height:58%;
+    object-fit:contain; filter:drop-shadow(0 0 12px rgba(87,174,255,.58));
+    animation:loadingLogoFloat 4.2s ease-in-out infinite; pointer-events:none;
+}
+.loading-logo-halo {
+    position:absolute; z-index:2; inset:22%; border-radius:50%;
+    background:radial-gradient(circle,rgba(44,139,255,.22),rgba(28,105,215,.08) 48%,transparent 72%);
+    box-shadow:0 0 34px rgba(48,143,255,.18);
+    animation:loadingHaloPulse 3.2s ease-in-out infinite; pointer-events:none;
+}
+.loading-orbit {
+    position:absolute; inset:7%; border:1px solid transparent;
+    border-radius:50%; pointer-events:none; will-change:transform;
+}
+.loading-orbit-one {
+    border-top-color:rgba(174,224,255,.95); border-right-color:rgba(66,151,255,.55);
+    border-bottom-color:rgba(48,133,255,.16); border-left-color:rgba(91,176,255,.38);
+    box-shadow:0 0 13px rgba(58,151,255,.22); animation:loadingOrbitSpin 7s linear infinite;
+}
+.loading-orbit-two {
+    inset:1%; border-top-color:rgba(70,157,255,.16); border-right-color:rgba(148,216,255,.85);
+    border-bottom-color:rgba(66,151,255,.46); border-left-color:rgba(70,157,255,.08);
+    filter:drop-shadow(0 0 5px rgba(86,174,255,.8)); animation:loadingOrbitSpin 11s linear infinite reverse;
+}
+.loading-orbit-three {
+    inset:14%; border-top-color:rgba(190,231,255,.55); border-right-color:transparent;
+    border-bottom-color:rgba(55,143,255,.5); border-left-color:transparent;
+    animation:loadingOrbitSpin 5.5s linear infinite;
+}
+.loading-energy {
+    position:absolute; z-index:3; inset:-2%; border-radius:50%;
+    border:2px solid transparent; opacity:.65; pointer-events:none;
+}
+.loading-energy-one {
+    border-top-color:rgba(202,237,255,.95); border-right-color:rgba(62,153,255,.65);
+    filter:drop-shadow(0 0 8px rgba(87,179,255,.9)); animation:loadingOrbitSpin 3.8s linear infinite;
+}
+.loading-energy-two {
+    inset:-7%; border-bottom-color:rgba(87,173,255,.68); border-left-color:rgba(87,173,255,.14);
+    filter:drop-shadow(0 0 10px rgba(54,139,255,.75)); animation:loadingOrbitSpin 6.5s linear infinite reverse;
+}
+.loading-tap-indicator {
+    position:absolute; z-index:5; inset:-13%; border:1px solid rgba(111,186,255,.18);
+    border-radius:50%; animation:loadingTapPulse 2.4s ease-out infinite; pointer-events:none;
+}
+.loading-prompt {
+    margin:36px 0 0; color:#e7f5ff; font:700 10px Orbitron,sans-serif;
+    letter-spacing:4px; text-shadow:0 0 14px rgba(94,177,255,.55);
+    animation:loadingPromptGlow 2.8s ease-in-out infinite;
+}
+.loading-status { margin:11px 0 0; color:rgba(147,186,220,.72); font:500 8px Inter,sans-serif; letter-spacing:3px; }
+.loading-core:active { transform:scale(.98); }
+.loading-screen.charging .loading-core { animation:loadingCoreCharge 1.85s cubic-bezier(.2,.7,.15,1) forwards; }
+.loading-screen.charging .loading-logo { animation:loadingLogoCharge 1.55s ease-in forwards; }
+.loading-screen.charging .loading-orbit-one { animation-duration:.85s; border-width:2px; filter:drop-shadow(0 0 8px rgba(109,193,255,.95)); }
+.loading-screen.charging .loading-orbit-two { animation-duration:1.1s; border-width:2px; }
+.loading-screen.charging .loading-orbit-three { animation-duration:.72s; }
+.loading-screen.charging .loading-energy-one,.loading-screen.charging .loading-energy-two { animation-duration:.48s; opacity:1; border-width:3px; }
+.loading-screen.charging .loading-logo-halo { animation:loadingHaloCharge 1.7s ease-out forwards; }
+.loading-screen.charging .loading-tap-indicator { animation:loadingShockwave 1.7s ease-out forwards; }
+.loading-screen.charging .loading-prompt,.loading-screen.charging .loading-status { animation:loadingTextCharge .55s ease-out forwards; }
+.loading-screen.revealing { opacity:0; visibility:hidden; pointer-events:none; }
+.loading-screen.revealing .loading-core { animation:loadingRevealBurst .8s cubic-bezier(.16,.72,.2,1) forwards; }
+@keyframes loadingOrbitSpin { to { transform:rotate(360deg); } }
+@keyframes loadingAmbient { from { opacity:.55; transform:scale(.96); } to { opacity:1; transform:scale(1.08); } }
+@keyframes loadingLogoFloat { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-3px) scale(1.025); } }
+@keyframes loadingHaloPulse { 0%,100% { opacity:.55; transform:scale(.94); } 50% { opacity:1; transform:scale(1.1); } }
+@keyframes loadingTapPulse { 0% { transform:scale(.94); opacity:.7; } 100% { transform:scale(1.12); opacity:0; } }
+@keyframes loadingPromptGlow { 0%,100% { opacity:.72; } 50% { opacity:1; } }
+@keyframes loadingCoreCharge { 0% { transform:scale(1); } 48% { transform:scale(1.08); } 78% { transform:scale(1.14); } 100% { transform:scale(1.1); } }
+@keyframes loadingLogoCharge { 0% { filter:drop-shadow(0 0 12px rgba(87,174,255,.58)); transform:scale(1); } 55% { filter:drop-shadow(0 0 28px rgba(117,204,255,1)) brightness(1.45); transform:scale(1.07); } 100% { filter:drop-shadow(0 0 42px rgba(160,224,255,1)) brightness(1.8); transform:scale(1.12); } }
+@keyframes loadingHaloCharge { 0% { transform:scale(1); opacity:.5; } 65% { transform:scale(1.9); opacity:1; } 100% { transform:scale(2.3); opacity:.15; } }
+@keyframes loadingShockwave { 0% { transform:scale(.95); opacity:.85; border-width:2px; } 100% { transform:scale(1.65); opacity:0; border-width:1px; } }
+@keyframes loadingTextCharge { to { opacity:0; transform:translateY(8px); } }
+@keyframes loadingRevealBurst { 0% { transform:scale(1.1); opacity:1; } 100% { transform:scale(2.8); opacity:0; } }
+@media(max-width:680px) {
+    .loading-core { width:min(64vw,250px); }
+    .loading-prompt { margin-top:30px; font-size:9px; letter-spacing:3px; }
+    .loading-status { font-size:7px; letter-spacing:2px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .loading-logo,.loading-logo-halo,.loading-orbit,.loading-energy,.loading-tap-indicator,.loading-prompt,.loading-screen::before { animation-duration:24s !important; }
+    .loading-screen.charging .loading-core { animation-duration:1.1s; }
+}
+
+
+/* ==========================================================
+   BLACK-HOLE ENERGY INFLOW — EDGE-TO-CENTER LIGHT STREAKS
+   Idle stays clean; the effect activates only after tapping.
+   ========================================================== */
+.loading-inflow {
+    position:absolute;
+    z-index:0;
+    inset:-55%;
+    pointer-events:none;
+    opacity:0;
+    transform:scale(1.35) rotate(0deg);
+    background:
+      repeating-conic-gradient(
+        from 7deg at 50% 50%,
+        transparent 0deg 2.1deg,
+        rgba(66,153,255,.0) 2.2deg 2.7deg,
+        rgba(108,192,255,.74) 2.85deg 3.05deg,
+        rgba(25,105,220,.14) 3.2deg 3.65deg,
+        transparent 3.9deg 6.5deg
+      );
+    -webkit-mask-image:radial-gradient(ellipse at center,transparent 0 10%,rgba(0,0,0,.18) 17%,#000 36% 100%);
+    mask-image:radial-gradient(ellipse at center,transparent 0 10%,rgba(0,0,0,.18) 17%,#000 36% 100%);
+    filter:drop-shadow(0 0 5px rgba(70,158,255,.45));
+    will-change:transform,opacity;
+}
+.loading-inflow::before,
+.loading-inflow::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      repeating-conic-gradient(
+        from 1.5deg at 50% 50%,
+        transparent 0deg 8deg,
+        rgba(176,224,255,.0) 8.2deg 8.6deg,
+        rgba(165,222,255,.88) 8.8deg 9deg,
+        rgba(46,132,255,.2) 9.2deg 9.7deg,
+        transparent 10deg 15deg
+      );
+    -webkit-mask-image:radial-gradient(ellipse at center,transparent 0 13%,#000 30% 100%);
+    mask-image:radial-gradient(ellipse at center,transparent 0 13%,#000 30% 100%);
+}
+.loading-inflow::after {
+    inset:8%;
+    opacity:.65;
+    transform:rotate(5deg) scale(1.08);
+    filter:blur(2px);
+}
+.loading-screen.charging .loading-inflow {
+    opacity:1;
+    animation:blackholeInflow 1.82s cubic-bezier(.18,.66,.2,1) forwards;
+}
+.loading-screen.charging .loading-inflow::before {
+    animation:blackholeRaySpin 1.82s cubic-bezier(.22,.62,.16,1) forwards;
+}
+.loading-screen.charging .loading-inflow::after {
+    animation:blackholeRaySpinReverse 1.82s cubic-bezier(.22,.62,.16,1) forwards;
+}
+.loading-screen.charging::before {
+    animation:blackholeCenterGlow 1.82s ease-out forwards;
+}
+.loading-screen.charging .loading-center {
+    animation:blackholeCenterPull 1.82s cubic-bezier(.2,.65,.15,1) forwards;
+}
+@keyframes blackholeInflow {
+    0% {
+        opacity:0;
+        transform:scale(1.5) rotate(-7deg);
+    }
+    18% { opacity:.7; }
+    52% {
+        opacity:1;
+        transform:scale(.92) rotate(18deg);
+    }
+    82% {
+        opacity:.92;
+        transform:scale(.42) rotate(42deg);
+    }
+    100% {
+        opacity:0;
+        transform:scale(.12) rotate(58deg);
+    }
+}
+@keyframes blackholeRaySpin {
+    0% { transform:rotate(0deg) scale(1.12); }
+    55% { transform:rotate(105deg) scale(.78); }
+    100% { transform:rotate(230deg) scale(.18); }
+}
+@keyframes blackholeRaySpinReverse {
+    0% { transform:rotate(0deg) scale(1.08); }
+    55% { transform:rotate(-75deg) scale(.72); }
+    100% { transform:rotate(-165deg) scale(.16); }
+}
+@keyframes blackholeCenterGlow {
+    0% { opacity:.55; }
+    45% { opacity:1; }
+    100% { opacity:.15; }
+}
+@keyframes blackholeCenterPull {
+    0% { transform:scale(1); }
+    50% { transform:scale(1.055); }
+    82% { transform:scale(.96); }
+    100% { transform:scale(1.12); }
+}
+@media(max-width:680px) {
+    .loading-inflow { filter:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .loading-screen.charging .loading-inflow {
+        animation-duration:1.1s;
+    }
+}
+
+
+/* MULTICOLOR METEOR SHOWER — thin luminous streaks, not particles */
+.meteor-field {
+    position:absolute; inset:0; z-index:0; width:100%; height:100%;
+    pointer-events:none; opacity:.92;
+}
+.loading-screen.charging .meteor-field { opacity:1; }
+.loading-screen.revealing .meteor-field { transition:opacity .28s ease-out; opacity:0; }
+.loading-screen.charging .loading-logo-halo {
+    box-shadow:0 0 48px rgba(84,174,255,.75),0 0 100px rgba(75,120,255,.48);
+}
+
+
+/* NEON EDGE TRACE — TRYOUT + FACEBOOK */
+.outline-btn,
+.nav-btn[data-section="tryouts"],
+.tryout-form button[type="submit"],
+.social-link,
+footer a {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(126, 202, 255, .72);
+    box-shadow: 0 0 10px rgba(65, 164, 255, .18), inset 0 0 12px rgba(65, 164, 255, .07);
+    transition: color .25s ease, background .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.outline-btn::before,
+.tryout-form button[type="submit"]::before,
+.social-link::before,
+footer a::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -2px;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--neon-angle, 0deg), transparent 0deg 35deg, #64c5ff 52deg, #e5f7ff 63deg, #8d69ff 76deg, transparent 105deg 180deg, rgba(68,179,255,.8) 205deg, transparent 230deg 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: neonEdgeOrbit 3.2s linear infinite;
+}
+.nav-btn[data-section="tryouts"] {
+    border-color: rgba(126,202,255,.6);
+    box-shadow: inset 0 0 12px rgba(65,164,255,.08), 0 0 12px rgba(65,164,255,.13);
+}
+.nav-btn[data-section="tryouts"]::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    padding: 1px;
+    border-radius: 3px;
+    background: conic-gradient(from var(--neon-angle, 0deg), transparent 0deg 35deg, #64c5ff 52deg, #e5f7ff 63deg, #8d69ff 76deg, transparent 105deg 180deg, rgba(68,179,255,.8) 205deg, transparent 230deg 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: neonEdgeOrbit 3.2s linear infinite;
+}
+.outline-btn::after,
+.tryout-form button[type="submit"]::after,
+.social-link::after,
+footer a::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 15%, rgba(108,194,255,.12) 48%, transparent 78%);
+    transform: translateX(-120%);
+    animation: neonEdgeSweep 4.5s ease-in-out infinite;
+    pointer-events: none;
+}
+.outline-btn:hover,
+.nav-btn[data-section="tryouts"]:hover,
+.nav-btn[data-section="tryouts"].active,
+.tryout-form button[type="submit"]:hover,
+.social-link:hover,
+footer a:hover {
+    color: #f4fbff;
+    border-color: #d9f3ff;
+    background-color: rgba(28,92,145,.34);
+    box-shadow: 0 0 9px rgba(87,181,255,.75), 0 0 24px rgba(83,157,255,.42), inset 0 0 18px rgba(106,193,255,.2);
+    text-shadow: 0 0 10px rgba(168,222,255,.7);
+}
+.nav-btn[data-section="tryouts"].active {
+    background: linear-gradient(105deg, rgba(44,124,190,.34), rgba(7,22,38,.2));
+}
+.tryout-form button[type="submit"] { min-height: 47px; }
+footer a {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 13px;
+    color: #b9e2ff;
+    border: 1px solid rgba(124,192,255,.55);
+    font: 700 8px Orbitron;
+    letter-spacing: 1px;
+}
+@property --neon-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+@keyframes neonEdgeOrbit { to { --neon-angle: 360deg; } }
+@keyframes neonEdgeSweep {
+    0%, 18% { transform: translateX(-120%); opacity: 0; }
+    35% { opacity: 1; }
+    68%, 100% { transform: translateX(120%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .outline-btn::before, .nav-btn[data-section="tryouts"]::after,
+    .tryout-form button[type="submit"]::before, .social-link::before, footer a::before,
+    .outline-btn::after, .tryout-form button[type="submit"]::after, .social-link::after, footer a::after {
+        animation: none !important;
+    }
+}
