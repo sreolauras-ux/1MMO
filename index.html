@@ -9,34 +9,13 @@
   <meta property="og:title" content="1MMORTAL | Official Gaming Community">
   <meta property="og:description" content="Unkillable by nature. Untouchable by skill. Enter the 1MMORTAL network.">
   <meta property="og:image" content="hatdog.webp">
-  <title>1MMORTAL — Enter the Network</title>
+  <title>1MMORTAL — Official Gaming Community</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=immortal-cinematic-20261130">
+  <link rel="stylesheet" href="style.css?v=immortal-interface-20261204">
 </head>
-<body class="portal-active">
-  <div class="portal-intro" id="portalIntro" aria-label="1MMORTAL cinematic entrance">
-    <canvas id="meteorField" aria-hidden="true"></canvas>
-    <div class="portal-gate" aria-hidden="true"><span class="gate-aperture"></span><i></i><i></i><i></i><i></i></div>
-    <div class="portal-grid" aria-hidden="true"></div>
-    <div class="portal-vignette" aria-hidden="true"></div>
-    <div class="portal-center">
-      <div class="portal-rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="portal-core">
-        <span class="core-glow"></span>
-        <img src="hatdog.webp" alt="1MMORTAL emblem">
-      </div>
-      <p class="portal-kicker">1MMORTAL NETWORK // EST. 2026</p>
-      <h1>BEYOND THE <span>ORDINARY.</span></h1>
-      <p class="portal-copy">A community forged by loyalty. Defined by the ones who stay.</p>
-      <button class="enter-button" id="enterPortal" type="button"><span>ENTER THE NETWORK</span><b>↗</b></button>
-      <p class="portal-hint">INITIATE SEQUENCE</p>
-    </div>
-    <div class="portal-corner portal-corner-left">SYSTEM ONLINE<br><span>DIMENSIONAL GATE / 001</span></div>
-    <div class="portal-corner portal-corner-right">1M — 2026<br><span>PHILIPPINES / GLOBAL</span></div>
-  </div>
-
+<body>
   <div class="site-shell" id="siteShell">
     <header class="topbar">
       <a class="brand" href="#home" onclick="showSection('home');return false;">
@@ -56,7 +35,8 @@
       <nav id="navigation" aria-label="Main navigation">
         <button class="nav-btn active" data-section="home"><span class="nav-symbol">⌂</span><span>HOME</span><b>01</b></button>
         <button class="nav-btn" data-section="about"><span class="nav-symbol">◈</span><span>ABOUT</span><b>02</b></button>
-        <button class="nav-btn" data-section="members"><span class="nav-symbol">♙</span><span>MEMBERS</span><b>03</b></button>
+
+
         <button class="nav-btn" data-section="history"><span class="nav-symbol">◷</span><span>HISTORY</span><b>04</b></button>
         <button class="nav-btn" data-section="achievements"><span class="nav-symbol">✧</span><span>HALL OF FAME</span><b>05</b></button>
         <button class="nav-btn nav-recruit" data-section="tryouts"><span class="nav-symbol">⚔</span><span>TRYOUTS</span><b>06</b></button>
@@ -92,9 +72,9 @@
               <img src="hatdog.webp" class="hero-emblem" alt="1MMORTAL clan emblem">
               <span class="emblem-scan"></span>
             </div>
-            <div class="visual-label label-top"><i></i> DIMENSIONAL GATE <b>ACTIVE</b></div>
+            <div class="visual-label label-top"><i></i> COMMUNITY SIGNAL <b>ACTIVE</b></div>
             <div class="visual-label label-bottom"><span>ENERGY SIGNATURE</span><strong>1MMO <b>100%</b></strong></div>
-            <div class="visual-coordinate">14°35' / 120°59'<br><span>THE IMMORTAL FREQUENCY</span></div>
+            <div class="visual-coordinate">14°35' / 120°59'<br><span>THE 1MMORTAL FREQUENCY</span></div>
           </div>
         </div>
         <div class="hero-bottomline"><span>01 / THE BEGINNING</span><span>STRATEGY IS EVERYTHING. EXECUTION IS ABSOLUTE.</span><span>SCROLL TO EXPLORE ↓</span></div>
@@ -118,24 +98,6 @@
           <div class="about-banner reveal"><div><small>THE 1MMORTAL PROMISE</small><h3>WE DON'T JUST PLAY TOGETHER.<br><span>WE BUILD SOMETHING THAT LASTS.</span></h3></div><div class="banner-mark">1M<span>∞</span></div></div>
         </div>
       </section>
-
-      <section id="members" class="section">
-        <div class="section-wrap">
-          <div class="section-heading reveal"><p class="eyebrow">02 / THE PEOPLE BEHIND THE NAME</p><h2>MEET THE <span>IMMORTALS.</span></h2><p>Every player has a role. Every member is part of the story.</p></div>
-          <div class="member-toolbar reveal"><label class="search-box"><span>⌕</span><input id="memberSearch" type="search" placeholder="Search an immortal..." autocomplete="off"></label><span class="member-total"><strong id="memberTotal">12</strong> OPERATIVES IDENTIFIED</span></div>
-          <div class="member-grid" id="memberGrid"></div>
-          <div class="section-endnote"><span></span> SELECT AN OPERATIVE TO OPEN THEIR PROFILE <span></span></div>
-        </div>
-      </section>
-
-      <div class="modal" id="memberModal" aria-hidden="true">
-        <div class="modal-backdrop"></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalName">
-          <button class="modal-close" id="closeMember" aria-label="Close profile">×</button>
-          <div class="modal-profile-top"><div class="modal-avatar" id="modalAvatar">1M</div><div><p class="eyebrow">OPERATIVE PROFILE / 1MMO</p><h2 id="modalName"></h2><span id="modalRole" class="modal-role"></span></div></div>
-          <p id="modalDescription" class="modal-description"></p><div class="modal-game-line"><span>PRIMARY GAME</span><strong id="modalGames"></strong></div>
-          <div class="modal-footer-line"><span>1MMORTAL NETWORK</span><span>STATUS / IMMORTAL</span></div>
-        </div>
-      </div>
 
       <section id="history" class="section">
         <div class="section-wrap">
